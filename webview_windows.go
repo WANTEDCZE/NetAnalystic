@@ -221,7 +221,7 @@ func (d *webWindow) close() {
 		d.app.cancel()
 	}
 	d.app.mu.Unlock()
-	u32.NewProc("SetWindowTextW").Call(d.hwnd, wp(wstr("NetAnalystic 2.1 - ukončování")))
+	u32.NewProc("SetWindowTextW").Call(d.hwnd, wp(wstr("NetAnalystic 2.1.1 - ukončování")))
 }
 func wndProc(hwnd, m, w, l uintptr) uintptr {
 	d := active
@@ -416,7 +416,7 @@ func runWindow(a *App, url string) error {
 	sw, _, _ := u32.NewProc("GetSystemMetrics").Call(0)
 	sh, _, _ := u32.NewProc("GetSystemMetrics").Call(1)
 	width, height := min(1280, int(sw)-40), min(900, int(sh)-90)
-	hwnd, _, e := u32.NewProc("CreateWindowExW").Call(0, wp(cls.Name), wp(wstr("NetAnalystic 2.1")), 0x00cf0000, 0x80000000, 0x80000000, uintptr(width), uintptr(height), 0, 0, inst, 0)
+	hwnd, _, e := u32.NewProc("CreateWindowExW").Call(0, wp(cls.Name), wp(wstr("NetAnalystic 2.1.1")), 0x00cf0000, 0x80000000, 0x80000000, uintptr(width), uintptr(height), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return e
 	}

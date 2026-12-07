@@ -73,5 +73,13 @@ with sync_playwright() as p:
  page.wait_for_timeout(1200)
  walk('screenSelect','appViewport','appPrev','appNext')
  page.set_viewport_size({'width':1280,'height':800});page.locator('button.side-link[data-screen=routesScreen]').click();page.wait_for_timeout(100);page.screenshot(path=str(Path(os.getenv('NETANALYSTIC_SCREENSHOT_DIR', '.'))/'NetAnalystic-2.1-nahled.png'));page.locator('#dnsRoutes .history-btn:visible').first.click();page.wait_for_function("document.getElementById('historyRows').rows.length === 30");page.locator('button.side-link[data-screen=historyGraphScreen]').click();page.wait_for_timeout(100);page.screenshot(path=str(Path(os.getenv('NETANALYSTIC_SCREENSHOT_DIR', '.'))/'NetAnalystic-2.1-historie.png'));page.locator('#historyRange').select_option('all');assert '160 / 160' in page.locator('#historyStatus').inner_text();page.locator('#historyEnd').evaluate("el=>{el.value='45';el.dispatchEvent(new Event('input'))}");assert '46 / 160' in page.locator('#historyStatus').inner_text();page.locator('#historyLive').check();page.locator('button.side-link[data-screen=historySamplesScreen]').click();page.locator('#historyPrev').click();assert '2 / 6' in page.locator('#historyPage').inner_text();page.keyboard.press('Escape');assert not page.locator('#historyPanel').is_visible()
+ # New overview: a warning is not a proven fault; metrics remain consistent with the target.
+ page.set_viewport_size({'width':1280,'height':800});page.evaluate("fixture.state.findings=[{id:'reach4',label:'Výpadky dosažitelnosti IPv4',status:'warn',detail:'Dvě sondy bez odpovědi. Přesný bod závady nelze potvrdit.'}];fixture.state.running=false;fixture.state.phase='Ukončeno';fixture.state.ended=fixture.points.at(-1).time;render(fixture.state)")
+ page.locator('button.side-link[data-screen=overviewScreen]').click()
+ assert page.locator('#healthTitle').inner_text()=='Byla zjištěna odchylka'
+ assert page.locator('#overviewMin').inner_text()=='8,0 ms' and page.locator('#overviewJitter').inner_text()=='4,0 ms'
+ page.screenshot(path=str(Path(os.getenv('NETANALYSTIC_SCREENSHOT_DIR', '.'))/'NetAnalystic-2.1.1-prehled.png'))
+ page.locator('button.side-link[data-screen=setupScreen]').click();assert page.locator('#start').is_visible();page.screenshot(path=str(Path(os.getenv('NETANALYSTIC_SCREENSHOT_DIR', '.'))/'NetAnalystic-2.1.1-nastaveni.png'))
+ page.locator('button.side-link[data-screen=reportsScreen]').click();assert page.locator('#pdf').is_visible() and page.locator('#export').is_visible()
  print('errors',errors);assert not errors,errors
  b.close()

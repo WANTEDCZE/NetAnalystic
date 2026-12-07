@@ -25,7 +25,7 @@ import (
 //go:embed ui.html
 var assets embed.FS
 
-const version = "2.1.0"
+const version = "2.1.1"
 const maxSamples = 10000
 const maxChecks = 2000
 

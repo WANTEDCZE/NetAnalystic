@@ -5,6 +5,8 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"math"
+	"sort"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -78,7 +80,7 @@ func (d *pdfLayout) next() {
 		d.page.Reset()
 	}
 	d.rect(0, 798, 595, 44, "0.06 0.16 0.23")
-	d.text(36, 815, 16, "F2", "1 1 1", "NetAnalystic 2.1")
+	d.text(36, 815, 16, "F2", "1 1 1", "NetAnalystic 2.1.1")
 	d.text(36, 780, 9, "F1", "0.30 0.36 0.42", "DIAGNOSTICKÝ REPORT  |  "+d.stamp)
 	d.y = 755
 }
@@ -269,6 +271,53 @@ func pdfReport(s State) []byte {
 			}
 		}
 	}
+	// Charts precede raw configuration and are based on retained data only.
+	d.section("Časová historie měření")
+	d.line("Časová osa vychází ze skutečných časů sond. Mezery nejsou nulová odezva.")
+	d.line("Grafy: nejvýše 10 000 vzorků celé relace; mapy: posledních 60 dokončených kol.")
+	charts := 0
+	for _, t := range s.Targets {
+		var points []plotPoint
+		for _, row := range s.Samples {
+			p := plotPoint{Time: row.Time}
+			if e, ok := row.Values[t.ID]; ok {
+				p.Loss = !e.OK
+				if e.OK {
+					v := e.MS
+					p.RTT = &v
+				}
+			} else {
+				p.Missing = true
+			}
+			points = append(points, p)
+		}
+		if len(points) > 0 {
+			d.plot(t.Label+" | "+t.IP, points, "Červená: neúspěšná sonda; šedá: neměřeno.")
+			charts++
+		}
+	}
+	for _, r := range s.DNSTraces {
+		var points []plotPoint
+		for _, round := range r.History {
+			p := plotPoint{Time: round.At, Loss: true}
+			for _, h := range round.Hops {
+				if h.Reached {
+					p.RTT = h.AvgMS
+					p.Loss = h.Replies < hopProbes
+					break
+				}
+			}
+			points = append(points, p)
+		}
+		if len(points) > 0 {
+			d.plot("Traceroute: "+r.Target.IP, points, "Červená: cíl nepotvrzen / částečná neodpověď.")
+			d.hopMap(r)
+			charts++
+		}
+	}
+	if charts == 0 {
+		d.line("Zatím není dostupná historie pro vykreslení grafů.")
+	}
 	d.section("Konfigurace a kontroly")
 	if s.Config.Error != "" {
 		d.line("Konfigurace: " + s.Config.Error)
@@ -330,4 +379,134 @@ func assemblePDF(pages []string) []byte {
 	}
 	fmt.Fprintf(&b, "trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", len(offsets), xref)
 	return b.Bytes()
+}
+
+type plotPoint struct {
+	Time    time.Time
+	RTT     *float64
+	Loss    bool
+	Missing bool
+}
+
+func (d *pdfLayout) plot(label string, points []plotPoint, legend string) {
+	if len(points) == 0 {
+		return
+	}
+	sort.SliceStable(points, func(i, j int) bool { return points[i].Time.Before(points[j].Time) })
+	d.ensure(220)
+	d.line(label)
+	d.ensure(184)
+	x, y, w, h := 78.0, d.y-126, 469.0, 112.0
+	maxRTT := 1.0
+	for _, p := range points {
+		if p.RTT != nil && !math.IsNaN(*p.RTT) && !math.IsInf(*p.RTT, 0) && *p.RTT > maxRTT {
+			maxRTT = *p.RTT
+		}
+	}
+	step := math.Pow(10, math.Floor(math.Log10(maxRTT/4)))
+	maxRTT = math.Ceil(maxRTT/(step*4)) * step * 4
+	start, end := points[0].Time, points[len(points)-1].Time
+	span := end.Sub(start).Seconds()
+	if span <= 0 {
+		span = 1
+	}
+	for i := 0; i <= 4; i++ {
+		v := float64(i) / 4
+		d.rect(x, y+v*h, w, .4, "0.83 0.88 0.90")
+		d.text(39, y+v*h-3, 8, "F1", "0.30 0.36 0.42", fmt.Sprintf("%.1f", maxRTT*v))
+	}
+	d.text(39, y+h+7, 8, "F1", "0.30 0.36 0.42", "ms")
+	var prevX, prevY float64
+	connected := false
+	for _, p := range points {
+		px := x + w*p.Time.Sub(start).Seconds()/span
+		if start.Equal(end) {
+			px = x + w/2
+		}
+		if p.Missing {
+			d.rect(px, y-8, 1.3, 5, "0.55 0.60 0.65")
+		}
+		if p.Loss {
+			d.rect(px, y-8, 1.3, 5, "0.78 0.20 0.20")
+		}
+		if p.RTT == nil || math.IsNaN(*p.RTT) || math.IsInf(*p.RTT, 0) || *p.RTT < 0 {
+			connected = false
+			continue
+		}
+		py := y + h**p.RTT/maxRTT
+		if connected {
+			fmt.Fprintf(&d.page, "0.05 0.46 0.48 RG 0.8 w %.2f %.2f m %.2f %.2f l S\n", prevX, prevY, px, py)
+		}
+		d.rect(px-.5, py-.5, 1, 1, "0.05 0.46 0.48")
+		prevX, prevY, connected = px, py, true
+	}
+	d.text(x, y-20, 8, "F1", "0.30 0.36 0.42", start.Format("02.01. 15:04:05"))
+	if !start.Equal(end) {
+		d.text(x+w-76, y-20, 8, "F1", "0.30 0.36 0.42", end.Format("02.01. 15:04:05"))
+	}
+	d.text(x, y-34, 8, "F1", "0.30 0.36 0.42", fmt.Sprintf("%s | %d vzorků", legend, len(points)))
+	d.y = y - 47
+}
+
+// Each column is a completed round (not a uniform time interval).
+func (d *pdfLayout) hopMap(r DNSTrace) {
+	rounds := r.History
+	if len(rounds) == 0 {
+		return
+	}
+	if len(rounds) > 60 {
+		rounds = rounds[len(rounds)-60:]
+	}
+	maxTTL := 0
+	for _, round := range rounds {
+		for _, hop := range round.Hops {
+			if hop.TTL > maxTTL {
+				maxTTL = hop.TTL
+			}
+		}
+	}
+	if maxTTL == 0 {
+		return
+	}
+	d.ensure(float64(maxTTL)*10 + 112)
+	d.line("Mapa hopů: " + r.Target.IP + " | posledních až 60 dokončených kol")
+	d.line("Barvy RTT: do 20 ms zelená, 20–50 žlutá, nad 50 oranžová.")
+	d.line("Červená: neodpověď; fialová: částečná; šedá: neměřeno.")
+	x, w := 77.0, 469.0
+	cell := w / float64(len(rounds))
+	y := d.y - 8
+	for ttl := 1; ttl <= maxTTL; ttl++ {
+		rowY := y - float64(ttl)*10
+		d.text(39, rowY+1, 8, "F1", "0.30 0.36 0.42", fmt.Sprintf("%d", ttl))
+		for i, round := range rounds {
+			color := "0.92 0.93 0.94"
+			for _, hop := range round.Hops {
+				if hop.TTL != ttl {
+					continue
+				}
+				switch {
+				case hop.Replies == 0:
+					color = "0.78 0.20 0.20"
+				case hop.Replies < hopProbes:
+					color = "0.58 0.36 0.73"
+				case hop.AvgMS == nil:
+					color = "0.92 0.93 0.94"
+				case *hop.AvgMS > 50:
+					color = "0.91 0.49 0.18"
+				case *hop.AvgMS > 20:
+					color = "0.91 0.75 0.26"
+				default:
+					color = "0.18 0.61 0.53"
+				}
+				break
+			}
+			d.rect(x+float64(i)*cell, rowY, max(.5, cell-.5), 8, color)
+		}
+	}
+	d.y = y - float64(maxTTL)*10 - 15
+	d.text(x, d.y, 8, "F1", "0.30 0.36 0.42", fmt.Sprintf("Kolo %d | %s", rounds[0].Round, rounds[0].At.Format("15:04:05")))
+	d.text(430, d.y, 8, "F1", "0.30 0.36 0.42", fmt.Sprintf("%d | %s", rounds[len(rounds)-1].Round, rounds[len(rounds)-1].At.Format("15:04:05")))
+	d.y -= 18
+	d.line("Sloupce představují kola, ne stejně dlouhé časové intervaly.")
+	d.line("Neodpovídající mezilehlý hop nemusí znamenat poruchu přeposílání.")
 }
