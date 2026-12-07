@@ -32,7 +32,7 @@
 
 ## Novinky 2.1.1
 
-Toto vydání vychází z 2.1.0, nikoliv z 2.2. Prioritou je srozumitelný stav připojení, jednodušší zahájení diagnostiky a vizualizace časové historie v PDF. Přibyla samostatná sekce Reporty. Archiv relací, profily a korelace ISP z 2.2 nejsou součástí.
+Toto vydání vychází z 2.1.0. Prioritou je srozumitelný stav připojení, jednodušší zahájení diagnostiky a vizualizace časové historie v PDF. Přibyla samostatná sekce Reporty. Archiv relací, profily a korelace ISP z 2.2 nejsou součástí.
 
 ![Nastavení měření](docs/images/settings.png)
 
