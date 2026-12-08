@@ -1,0 +1,38 @@
+NetAnalystic 2.2.1
+Start: 2026-12-07 14:00:00 +0000 UTC
+End: 2026-12-07 14:06:00 +0000 UTC
+Phase: Ukončeno - ilustrační data
+Endpoint samples retained: 120 / 120; up to 2000 checks; last 240 complete trace rounds per target.
+
+[info] Ukázka zvýšené odezvy: Příklad syntetických dat. Nejde o skutečné měření zákazníka.
+[warn] Zvýšená odezva a neodpovědi: Syntetická ukázka: brána zůstává stabilní, veřejný cíl má výkyv RTT a dvě neodpovědi. Místo závady nelze potvrdit.
+gw4: 120/120, loss 0.0%, min/prum/max 1.0/1.0/1.0 ms, jitter 0.0 ms
+cf4: 117/119, loss 1.7%, min/prum/max 8.0/18.7/73.0 ms, jitter 2.7 ms
+[info] Podmínky měření · Ethernet: Ukázková linka 1 Gb/s; před testem příjem 0,1 Mb/s.
+Speedtest provider: ookla-cli
+Source: Ookla CLI
+Server ID: 0
+ISP: Ukázkový ISP
+Result URL: 
+Idle RTT (ms): 10.00
+Jitter (ms): 2.00
+Download loaded latency (ms): 36.00
+Upload loaded latency (ms): 91.00
+Speedtest Ukázkový server – syntetická data: DL 480.00 Mbps (), UL 240.00 Mbps ()
+
+DNS trasa:
+Cloudflare DNS IPv4 (1.1.1.1) — stopped; rounds 24, changes 0
+ 1  192.168.1.1                                   3/3  2.0 ms
+ 2  10.0.0.2                                      3/3  4.0 ms
+ 3  10.0.0.3                                      3/3  6.0 ms
+ 4  10.0.0.4                                      3/3  8.0 ms
+ 5  10.0.0.5                                      3/3  10.0 ms
+ 6  1.1.1.1                                       3/3  12.0 ms
+
+Cumulative per TTL: min / avg / max / round jitter (ms)
+ 1 2.0 / 2.0 / 2.0 / 0.0; 72/72
+ 2 4.0 / 4.0 / 4.0 / 0.0; 71/72
+ 3 6.0 / 13.8 / 66.0 / 5.7; 69/72
+ 4 8.0 / 15.8 / 68.0 / 5.7; 69/72
+ 5 10.0 / 17.8 / 70.0 / 5.7; 69/72
+ 6 12.0 / 19.8 / 72.0 / 5.7; 69/72

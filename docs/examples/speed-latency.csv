@@ -1,0 +1,61 @@
+﻿time;target;ip;icmp_success;rtt_ms;tcp_443;error;probe_at;call_duration_ms;local_error;tcp_at;tcp_connect_ms;tcp_status;phase
+2026-12-07T14:05:00Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:00Z;0;false;;;;before
+2026-12-07T14:05:00Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:05:00Z;0;false;;;;before
+2026-12-07T14:05:01Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:01Z;0;false;;;;before
+2026-12-07T14:05:01Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:05:01Z;0;false;;;;before
+2026-12-07T14:05:02Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:02Z;0;false;;;;before
+2026-12-07T14:05:02Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:05:02Z;0;false;;;;before
+2026-12-07T14:05:03Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:03Z;0;false;;;;before
+2026-12-07T14:05:03Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:05:03Z;0;false;;;;before
+2026-12-07T14:05:04Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:04Z;0;false;;;;before
+2026-12-07T14:05:04Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:05:04Z;0;false;;;;before
+2026-12-07T14:05:05Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:05Z;0;false;;;;download
+2026-12-07T14:05:05Z;Cloudflare DNS IPv4;1.1.1.1;true;37;;;2026-12-07T14:05:05Z;0;false;;;;download
+2026-12-07T14:05:06Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:06Z;0;false;;;;download
+2026-12-07T14:05:06Z;Cloudflare DNS IPv4;1.1.1.1;true;35;;;2026-12-07T14:05:06Z;0;false;;;;download
+2026-12-07T14:05:07Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:07Z;0;false;;;;download
+2026-12-07T14:05:07Z;Cloudflare DNS IPv4;1.1.1.1;true;36;;;2026-12-07T14:05:07Z;0;false;;;;download
+2026-12-07T14:05:08Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:08Z;0;false;;;;download
+2026-12-07T14:05:08Z;Cloudflare DNS IPv4;1.1.1.1;true;37;;;2026-12-07T14:05:08Z;0;false;;;;download
+2026-12-07T14:05:09Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:09Z;0;false;;;;download
+2026-12-07T14:05:09Z;Cloudflare DNS IPv4;1.1.1.1;true;35;;;2026-12-07T14:05:09Z;0;false;;;;download
+2026-12-07T14:05:10Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:10Z;0;false;;;;download
+2026-12-07T14:05:10Z;Cloudflare DNS IPv4;1.1.1.1;true;36;;;2026-12-07T14:05:10Z;0;false;;;;download
+2026-12-07T14:05:11Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:11Z;0;false;;;;download
+2026-12-07T14:05:11Z;Cloudflare DNS IPv4;1.1.1.1;true;37;;;2026-12-07T14:05:11Z;0;false;;;;download
+2026-12-07T14:05:12Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:12Z;0;false;;;;download
+2026-12-07T14:05:12Z;Cloudflare DNS IPv4;1.1.1.1;true;35;;;2026-12-07T14:05:12Z;0;false;;;;download
+2026-12-07T14:05:13Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:13Z;0;false;;;;download
+2026-12-07T14:05:13Z;Cloudflare DNS IPv4;1.1.1.1;true;36;;;2026-12-07T14:05:13Z;0;false;;;;download
+2026-12-07T14:05:14Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:14Z;0;false;;;;download
+2026-12-07T14:05:14Z;Cloudflare DNS IPv4;1.1.1.1;true;37;;;2026-12-07T14:05:14Z;0;false;;;;download
+2026-12-07T14:05:15Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:15Z;0;false;;;;upload
+2026-12-07T14:05:15Z;Cloudflare DNS IPv4;1.1.1.1;true;90;;;2026-12-07T14:05:15Z;0;false;;;;upload
+2026-12-07T14:05:16Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:16Z;0;false;;;;upload
+2026-12-07T14:05:16Z;Cloudflare DNS IPv4;1.1.1.1;true;91;;;2026-12-07T14:05:16Z;0;false;;;;upload
+2026-12-07T14:05:17Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:17Z;0;false;;;;upload
+2026-12-07T14:05:17Z;Cloudflare DNS IPv4;1.1.1.1;true;92;;;2026-12-07T14:05:17Z;0;false;;;;upload
+2026-12-07T14:05:18Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:18Z;0;false;;;;upload
+2026-12-07T14:05:18Z;Cloudflare DNS IPv4;1.1.1.1;true;90;;;2026-12-07T14:05:18Z;0;false;;;;upload
+2026-12-07T14:05:19Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:19Z;0;false;;;;upload
+2026-12-07T14:05:19Z;Cloudflare DNS IPv4;1.1.1.1;true;91;;;2026-12-07T14:05:19Z;0;false;;;;upload
+2026-12-07T14:05:20Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:20Z;0;false;;;;upload
+2026-12-07T14:05:20Z;Cloudflare DNS IPv4;1.1.1.1;true;92;;;2026-12-07T14:05:20Z;0;false;;;;upload
+2026-12-07T14:05:21Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:21Z;0;false;;;;upload
+2026-12-07T14:05:21Z;Cloudflare DNS IPv4;1.1.1.1;true;90;;;2026-12-07T14:05:21Z;0;false;;;;upload
+2026-12-07T14:05:22Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:22Z;0;false;;;;upload
+2026-12-07T14:05:22Z;Cloudflare DNS IPv4;1.1.1.1;true;91;;;2026-12-07T14:05:22Z;0;false;;;;upload
+2026-12-07T14:05:23Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:23Z;0;false;;;;upload
+2026-12-07T14:05:23Z;Cloudflare DNS IPv4;1.1.1.1;true;92;;;2026-12-07T14:05:23Z;0;false;;;;upload
+2026-12-07T14:05:24Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:24Z;0;false;;;;upload
+2026-12-07T14:05:24Z;Cloudflare DNS IPv4;1.1.1.1;true;90;;;2026-12-07T14:05:24Z;0;false;;;;upload
+2026-12-07T14:05:25Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:25Z;0;false;;;;after
+2026-12-07T14:05:25Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:05:25Z;0;false;;;;after
+2026-12-07T14:05:26Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:26Z;0;false;;;;after
+2026-12-07T14:05:26Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:05:26Z;0;false;;;;after
+2026-12-07T14:05:27Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:27Z;0;false;;;;after
+2026-12-07T14:05:27Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:05:27Z;0;false;;;;after
+2026-12-07T14:05:28Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:28Z;0;false;;;;after
+2026-12-07T14:05:28Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:05:28Z;0;false;;;;after
+2026-12-07T14:05:29Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:05:29Z;0;false;;;;after
+2026-12-07T14:05:29Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:05:29Z;0;false;;;;after
