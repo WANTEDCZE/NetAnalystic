@@ -178,10 +178,7 @@ nebo `GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w
 
 `go test -race ./...` testuje diagnostické výpočty a modelové případy. `python tests/ui_smoke.py` s Playwright Chromium testuje rozhraní s testovacími daty. GitHub Actions je připravené v `.github/workflows/ci.yml`. Vydání se nepublikuje automaticky.
 
-## Známá omezení a plán
-
-Toto je testovací sestavení, ne kalibrovaný měřicí přístroj. Kompilace, automatické testy a offline GUI byly provedeny na Linuxu. Skutečné Windows ICMP/IPv6, PowerShell počitadla, WebView2 a živý Ookla vyžadují praktické ověření. TCP/UDP traceroute, Paris traceroute/ECMP řízení toku, iPerf3, TWAMP/STAMP, měření CPU/VPN, samostatné kontinuální sledování Wi-Fi a adaptérů, automatické korelace s externím dohledem a laboratorní kalibrace nejsou v této verzi implementovány. DNS a HTTPS metody z 2.1.1 zůstávají zachovány. Nelze potvrdit přesné místo poruchy pouze z klientské perspektivy. Samotné EXE není digitálně podepsané.
 
 ## Soukromí a licence
 
-Aplikace reporty automaticky neposílá. Obsahují IP adresy, síťovou konfiguraci, cíle, údaje o Wi-Fi a výsledky; sdílejte pouze s oprávněnou podporou. Ookla komunikuje s vlastní měřicí infrastrukturou. Před publikováním ověřte, že distribuční oprávnění pokrývá zvolený způsob zveřejnění a CI. Licence projektu NetAnalystic nebyla stanovena; bez rozhodnutí vlastníka ji neměníme.
+Aplikace reporty automaticky neposílá. Obsahují IP adresy, síťovou konfiguraci, cíle, údaje o Wi-Fi a výsledky; sdílejte pouze s oprávněnou podporou. Ookla komunikuje s vlastní měřicí infrastrukturou.
