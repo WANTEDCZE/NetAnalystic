@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.2.1 – Precision Engine (oprava GUI)
+
+- Oprava samovolného zavírání výběru délky monitoringu a intervalu sond při automatické aktualizaci.
+- Odložení aktualizace detailu historie při výběru časového rozsahu.
+- Regresní test výběru nastavení přes několik cyklů obnovování.
+- Měřicí jádro a formát reportů beze změny (pouze nové číslo verze).
+
+## 2.2.0 – Precision Engine (testovací větev z 2.1.1)
+
+- Přesnější časové značky ICMP a TCP sond; percentily, směrodatná odchylka a série neodpovědí.
+- Rozlišení lokálních chyb, neúplných vzorků a TCP odmítnutí.
+- Korelace dokončených kol traceroute a seskupení RTT podle IP.
+- Referenční cíle ISP, kontrola síťového provozu před Ooklou a nezávislé ICMP při zátěži.
+- PDF vizualizace včetně histogramu a fází speedtestu.
+- Zachované rozhraní Customer Edition, bez archivu relací.
+
+
 ## [2.1.1] – 2026-12-07
 
 - Přehlednější stav připojení, jednodušší spuštění diagnostiky a upravená navigace.

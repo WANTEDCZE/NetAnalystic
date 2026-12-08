@@ -97,3 +97,23 @@ func resolveCustom(ctx context.Context, s Settings) ([]Target, []Check) {
 	}
 	return out, checks
 }
+
+// Reference endpoints are opt-in. The operator must choose hosts that answer ICMP and listen on TCP/443.
+func validateReferences(s Settings) error {
+	if len(s.Reference) > 3 {
+		return fmt.Errorf("Maximálně 3 referenční cíle ISP")
+	}
+	return validateCustom(Settings{Custom: s.Reference, IPv6: s.IPv6})
+}
+func resolveReferences(ctx context.Context, s Settings) ([]Target, []Check) {
+	ts, checks := resolveCustom(ctx, Settings{Custom: s.Reference, IPv6: s.IPv6})
+	for i := range ts {
+		ts[i].ID = strings.Replace(ts[i].ID, "custom", "ref", 1)
+		ts[i].Label = strings.Replace(ts[i].Label, "Vlastní", "Reference ISP", 1)
+	}
+	for i := range checks {
+		checks[i].ID = strings.Replace(checks[i].ID, "custom", "ref", 1)
+		checks[i].Label = strings.Replace(checks[i].Label, "Vlastní cíl", "Reference ISP", 1)
+	}
+	return ts, checks
+}

@@ -40,7 +40,10 @@ func (a *App) history(id string, ttl int) (HistoryView, bool) {
 		}
 		for _, s := range a.s.Samples {
 			if p, ok := s.Values[id]; ok {
-				pt := HistoryPoint{Time: s.Time, Sent: 1, Probes: []Echo{p}}
+				pt := HistoryPoint{Time: echoTime(p, s.Time), Sent: 1, Probes: []Echo{p}}
+				if p.Invalid {
+					pt.Sent = 0
+				}
 				if p.OK {
 					ms := p.MS
 					pt.RTT = &ms
@@ -63,7 +66,7 @@ func (a *App) history(id string, ttl int) (HistoryView, bool) {
 			}
 			last := 0
 			add := func(h TraceHop) {
-				v.Points = append(v.Points, HistoryPoint{Time: h.At, Round: h.Round, RTT: h.AvgMS, Sent: len(h.Probes), Replies: h.Replies, Addresses: append([]string(nil), h.Addresses...), Probes: append([]Echo(nil), h.Probes...)})
+				v.Points = append(v.Points, HistoryPoint{Time: h.At, Round: h.Round, RTT: h.AvgMS, Sent: validProbeCount(h), Replies: h.Replies, Addresses: append([]string(nil), h.Addresses...), Probes: append([]Echo(nil), h.Probes...)})
 			}
 			for _, round := range r.History {
 				last = round.Round

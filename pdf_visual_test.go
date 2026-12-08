@@ -69,6 +69,30 @@ func TestVisualHistoryReport(t *testing.T) {
 	}
 	tr.Hops = tr.History[len(tr.History)-1].Hops
 	s.DNSTraces = []DNSTrace{tr}
+	s.SpeedTargets = []Target{gw, target}
+	s.Ended = now.Add(6 * time.Minute)
+	idle, jitter, dl, ul := 10., 2., 36., 91.
+	s.Speed = &Speed{Provider: "ookla-cli", Server: "Ukázkový server – syntetická data", At: now.Add(5 * time.Minute), IdleMS: &idle, JitterMS: &jitter, Download: SpeedPhase{Mbps: 480, LoadedMS: &dl}, Upload: SpeedPhase{Mbps: 240, LoadedMS: &ul}}
+	for i := 0; i < 30; i++ {
+		ph := "before"
+		if i >= 5 && i < 15 {
+			ph = "download"
+		}
+		if i >= 15 && i < 25 {
+			ph = "upload"
+		}
+		if i >= 25 {
+			ph = "after"
+		}
+		v := 10.
+		if ph == "download" {
+			v = 35
+		}
+		if ph == "upload" {
+			v = 90
+		}
+		s.SpeedSamples = append(s.SpeedSamples, Sample{Time: now.Add(time.Duration(i)*time.Second + 5*time.Minute), Phase: ph, Values: map[string]Echo{"gw4": {OK: true, MS: 1}, "cf4": {OK: true, MS: v + float64(i%3)}}})
+	}
 	b := pdfReport(s)
 	for _, v := range []string{"startxref", pdfHex("Časová historie měření"), "0.78 0.20 0.20", pdfHex("Mapa hopů: 1.1.1.1 | posledních až 60 dokončených kol")} {
 		if !strings.Contains(string(b), v) {

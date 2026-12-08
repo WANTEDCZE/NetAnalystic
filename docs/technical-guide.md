@@ -1,3 +1,5 @@
+> Historická dokumentace verze 2.1.1. Aktuální metodiku a vydání 2.2.0 popisuje [README](../README.md).
+
 # NetAnalystic 2.1.1 — Desktop WebView2 (Windows x64)
 
 Testovací sestavení pro Windows 10/11 x64. Vychází z diagnostického jádra 1.6 a tmavého HTML/CSS rozhraní 1.5. Uživatelské rozhraní běží v samostatném Win32 okně s Microsoft Edge WebView2; neotevírá se běžný prohlížeč. Lokální API naslouchá pouze na 127.0.0.1 s náhodným portem a tajnou cestou. Aplikace se neinstaluje, ale vyžaduje již nainstalovaný x64 WebView2 Evergreen Runtime. Během měření nepotřebuje webový server na internetu.

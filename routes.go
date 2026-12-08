@@ -131,11 +131,23 @@ func directDNS(ctx context.Context, t Target) Check {
 	}
 	return Check{ID: "dns-direct-" + t.ID, Label: "DNS dotaz · " + t.IP, Status: status(e == nil && len(ips) > 0), Detail: detail, MS: float64(time.Since(start).Microseconds()) / 1000}
 }
+func validProbeCount(h TraceHop) int {
+	n := 0
+	for _, p := range h.Probes {
+		if !p.Invalid {
+			n++
+		}
+	}
+	return n
+}
 func summarizeHop(ttl int, target string, probes []Echo) TraceHop {
 	h := TraceHop{TTL: ttl, Probes: probes, Addresses: []string{}}
 	seen := map[string]bool{}
 	sum := 0.0
 	for _, p := range probes {
+		if p.Invalid {
+			continue
+		}
 		if net.ParseIP(strings.SplitN(p.From, "%", 2)[0]) == nil {
 			continue
 		}
@@ -171,9 +183,12 @@ func traceOne(ctx context.Context, t Target, probe echoFunc, publish func(TraceH
 		// Three independent samples in each TTL round, bounded to 900 ms each.
 		for i := range p {
 			wg.Add(1)
-			go func(i int) { defer wg.Done(); p[i] = probe(t.IP, byte(ttl), 900, 32, false) }(i)
+			go func(i int) { defer wg.Done(); p[i] = timedEcho(probe, t.IP, byte(ttl), 900, 32, false) }(i)
 		}
 		wg.Wait()
+		if ctx.Err() != nil {
+			return "cancelled"
+		}
 		h := summarizeHop(ttl, t.IP, p)
 		publish(h)
 		if h.Reached {
@@ -228,7 +243,7 @@ func (r *DNSTrace) record(h TraceHop) {
 		}
 		ag.LastAddresses = sig
 	}
-	ag.Sent += len(h.Probes)
+	ag.Sent += validProbeCount(h)
 	if h.Replies > 0 && h.AvgMS != nil {
 		sum := *h.AvgMS * float64(h.Replies)
 		if ag.AvgMS != nil {
@@ -237,7 +252,7 @@ func (r *DNSTrace) record(h TraceHop) {
 		mean := sum / float64(ag.Replies+h.Replies)
 		ag.AvgMS = &mean
 		for _, p := range h.Probes {
-			if p.From != "" && (p.OK || p.Status == 11013 || p.Status == 11014) {
+			if !p.Invalid && p.From != "" && (p.OK || p.Status == 11013 || p.Status == 11014) {
 				ms := p.MS
 				if ag.MinMS == nil || ms < *ag.MinMS {
 					ag.MinMS = &ms
@@ -334,16 +349,16 @@ func hopCSV(traces []DNSTrace) []byte {
 	var b bytes.Buffer
 	w := csv.NewWriter(&b)
 	w.Comma = ';'
-	w.Write([]string{"target_id", "target_ip", "target_label", "trace_status", "round", "time", "ttl", "probe", "source_ip", "rtt_ms", "icmp_status", "echo_ok", "error"})
+	w.Write([]string{"target_id", "target_ip", "target_label", "trace_status", "round", "time", "ttl", "probe", "source_ip", "rtt_ms", "icmp_status", "echo_ok", "error", "probe_at", "call_duration_ms", "local_error"})
 	for _, t := range traces {
 		write := func(status string, hs []TraceHop) {
 			for _, h := range hs {
 				for i, p := range h.Probes {
 					ms := ""
-					if p.From != "" && (p.OK || p.Status == 11013 || p.Status == 11014) {
+					if !p.Invalid && p.From != "" && (p.OK || p.Status == 11013 || p.Status == 11014) {
 						ms = strconv.FormatFloat(p.MS, 'f', 2, 64)
 					}
-					w.Write([]string{t.Target.ID, t.Target.IP, t.Target.Label, status, strconv.Itoa(h.Round), h.At.Format(time.RFC3339Nano), strconv.Itoa(h.TTL), strconv.Itoa(i + 1), p.From, ms, strconv.FormatUint(uint64(p.Status), 10), strconv.FormatBool(p.OK), p.Error})
+					w.Write([]string{t.Target.ID, t.Target.IP, t.Target.Label, status, strconv.Itoa(h.Round), h.At.Format(time.RFC3339Nano), strconv.Itoa(h.TTL), strconv.Itoa(i + 1), p.From, ms, strconv.FormatUint(uint64(p.Status), 10), strconv.FormatBool(p.OK), p.Error, echoTime(p, h.At).Format(time.RFC3339Nano), fmt.Sprint(p.DurationMS), strconv.FormatBool(p.Invalid)})
 				}
 			}
 		}

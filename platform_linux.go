@@ -7,7 +7,7 @@ import (
 )
 
 func ping(ip string, ttl byte, timeout uint32, size int, df bool) Echo {
-	return Echo{Error: "Windows ICMP unavailable on Linux"}
+	return Echo{Error: "Windows ICMP unavailable on Linux", Invalid: true}
 }
 func platformConfig(ctx context.Context) (Config, error) {
 	return Config{}, fmt.Errorf("Windows configuration unavailable on Linux")
@@ -22,3 +22,7 @@ func hidden(ctx context.Context, exe string, args ...string) *exec.Cmd {
 }
 
 func runWindow(a *App, url string) error { fmt.Println(url); select {} }
+
+func speedPreflight(ctx context.Context) []Check {
+	return []Check{{ID: "speed-preflight", Label: "Podmínky speedtestu", Status: "info", Detail: "Dostupné pouze na Windows."}}
+}

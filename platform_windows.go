@@ -11,6 +11,7 @@ import (
 	"strconv"
 	"strings"
 	"syscall"
+	"time"
 	"unicode/utf16"
 	"unsafe"
 )
@@ -31,7 +32,7 @@ func ping(ip string, ttl byte, timeout uint32, size int, df bool) Echo {
 	addr, zone, _ := strings.Cut(ip, "%")
 	a := net.ParseIP(addr)
 	if a == nil {
-		return Echo{Error: "invalid IP"}
+		return Echo{Error: "invalid IP", Invalid: true}
 	}
 	payload := make([]byte, size)
 	for i := range payload {
@@ -52,7 +53,7 @@ func ping(ip string, ttl byte, timeout uint32, size int, df bool) Echo {
 	if v4 := a.To4(); v4 != nil {
 		h, _, err = create4.Call()
 		if h == ^uintptr(0) || h == 0 {
-			return Echo{Error: fmt.Sprint(err)}
+			return Echo{Error: fmt.Sprint(err), Invalid: true}
 		}
 		defer closeICMP.Call(h)
 		n, _, err = echo4.Call(h, uintptr(binary.LittleEndian.Uint32(v4)), uintptr(unsafe.Pointer(&payload[0])), uintptr(size), uintptr(unsafe.Pointer(&opt)), uintptr(unsafe.Pointer(&reply[0])), uintptr(len(reply)), uintptr(timeout))
@@ -64,7 +65,7 @@ func ping(ip string, ttl byte, timeout uint32, size int, df bool) Echo {
 	} else {
 		h, _, err = create6.Call()
 		if h == ^uintptr(0) || h == 0 {
-			return Echo{Error: fmt.Sprint(err)}
+			return Echo{Error: fmt.Sprint(err), Invalid: true}
 		}
 		defer closeICMP.Call(h)
 		var src, dst [28]byte
@@ -89,7 +90,9 @@ func ping(ip string, ttl byte, timeout uint32, size int, df bool) Echo {
 		}
 	}
 	if n == 0 {
-		return Echo{Error: fmt.Sprint(err)}
+		code, _ := err.(syscall.Errno)
+		// IP_STATUS codes indicate network/probe outcomes; Win32 local errors are not packet loss.
+		return Echo{Error: fmt.Sprint(err), Status: uint32(code), Invalid: code < 11000 || code >= 12000 || code == 11006 || code == 11050}
 	}
 	return Echo{OK: status == 0, MS: float64(ms), From: from, Status: status, Error: statusText(status)}
 }
@@ -156,4 +159,36 @@ func notifyError(msg string) {
 	a, _ := syscall.UTF16PtrFromString(msg)
 	b, _ := syscall.UTF16PtrFromString("NetAnalystic")
 	p.Call(0, uintptr(unsafe.Pointer(a)), uintptr(unsafe.Pointer(b)), 0x10)
+}
+
+// Query Windows counters in one PowerShell process. Elapsed time is measured by Stopwatch.
+func speedPreflight(ctx context.Context) []Check {
+	c, cancel := context.WithTimeout(ctx, 12*time.Second)
+	defer cancel()
+	b, e := ps(c, `$a=@(Get-NetAdapter -Physical -ErrorAction SilentlyContinue | Where-Object {$_.Status -eq 'Up'}); $x=@{}; foreach($i in $a){$s=Get-NetAdapterStatistics -Name $i.Name -ErrorAction SilentlyContinue; if($null -ne $s){$x[$i.Name]=@($s.ReceivedBytes,$s.SentBytes,$s.ReceivedPacketErrors,$s.OutboundPacketErrors)}}; $sw=[Diagnostics.Stopwatch]::StartNew(); Start-Sleep -Milliseconds 1500; $r=@(foreach($i in $a){$s=Get-NetAdapterStatistics -Name $i.Name -ErrorAction SilentlyContinue; if($null -ne $s -and $x.ContainsKey($i.Name)){ $old=$x[$i.Name]; [pscustomobject]@{name=$i.Name;link=$i.LinkSpeed;seconds=$sw.Elapsed.TotalSeconds;rx=([double]$s.ReceivedBytes-[double]$old[0]);tx=([double]$s.SentBytes-[double]$old[1]);errors=([double]$s.ReceivedPacketErrors-[double]$old[2]+[double]$s.OutboundPacketErrors-[double]$old[3])}}}); ConvertTo-Json -InputObject $r -Compress`)
+	if e != nil {
+		return []Check{{ID: "speed-preflight", Label: "Podmínky speedtestu", Status: "info", Detail: "Statistiky adaptérů se nepodařilo načíst: " + e.Error()}}
+	}
+	var rows []struct {
+		Name, Link              string
+		Seconds, Rx, Tx, Errors float64
+	}
+	if json.Unmarshal(b, &rows) != nil || len(rows) == 0 {
+		return []Check{{ID: "speed-preflight", Label: "Podmínky speedtestu", Status: "info", Detail: "Nejsou dostupné počitadla aktivních fyzických adaptérů."}}
+	}
+	var out []Check
+	for _, r := range rows {
+		if r.Seconds <= 0 || r.Rx < 0 || r.Tx < 0 || r.Errors < 0 {
+			continue
+		}
+		rx, tx := r.Rx*8/1e6/r.Seconds, r.Tx*8/1e6/r.Seconds
+		st := "info"
+		detail := fmt.Sprintf("Linka %s; před měřením příjem %.2f Mb/s, odesílání %.2f Mb/s, přírůstek chyb %.0f. Jde o krátký snímek všech přenosů adaptéru.", r.Link, rx, tx, r.Errors)
+		if rx > 5 || tx > 5 || r.Errors > 0 {
+			st = "warn"
+			detail += " Jiný provoz nebo chyby mohou ovlivnit výsledek; limit 5 Mb/s je orientační."
+		}
+		out = append(out, Check{ID: "speed-preflight", Label: "Podmínky měření · " + r.Name, Status: st, Detail: detail})
+	}
+	return out
 }

@@ -25,16 +25,19 @@ import (
 //go:embed ui.html
 var assets embed.FS
 
-const version = "2.1.1"
+const version = "2.2.1"
 const maxSamples = 10000
 const maxChecks = 2000
 
 type Echo struct {
-	OK     bool    `json:"ok"`
-	MS     float64 `json:"ms"`
-	From   string  `json:"from,omitempty"`
-	Status uint32  `json:"status,omitempty"`
-	Error  string  `json:"error,omitempty"`
+	At         *time.Time `json:"at,omitempty"`
+	DurationMS float64    `json:"duration_ms,omitempty"`
+	Invalid    bool       `json:"invalid,omitempty"`
+	OK         bool       `json:"ok"`
+	MS         float64    `json:"ms"`
+	From       string     `json:"from,omitempty"`
+	Status     uint32     `json:"status,omitempty"`
+	Error      string     `json:"error,omitempty"`
 }
 type Route struct {
 	Family  string `json:"family"`
@@ -71,11 +74,12 @@ type Interface struct {
 	Addresses []string `json:"addresses"`
 }
 type Check struct {
-	ID     string  `json:"id"`
-	Label  string  `json:"label"`
-	Status string  `json:"status"`
-	Detail string  `json:"detail"`
-	MS     float64 `json:"ms,omitempty"`
+	At     *time.Time `json:"at,omitempty"`
+	ID     string     `json:"id"`
+	Label  string     `json:"label"`
+	Status string     `json:"status"`
+	Detail string     `json:"detail"`
+	MS     float64    `json:"ms,omitempty"`
 }
 type Target struct {
 	ID    string `json:"id"`
@@ -83,20 +87,34 @@ type Target struct {
 	IP    string `json:"ip"`
 }
 type Sample struct {
-	Time   time.Time       `json:"time"`
-	Values map[string]Echo `json:"values"`
-	TCP    map[string]bool `json:"tcp,omitempty"`
+	TCPDetail map[string]TCPProbe `json:"tcp_detail,omitempty"`
+	Phase     string              `json:"phase,omitempty"`
+	Time      time.Time           `json:"time"`
+	Values    map[string]Echo     `json:"values"`
+	TCP       map[string]bool     `json:"tcp,omitempty"`
 }
 type Stats struct {
-	ID          string  `json:"id"`
-	Sent        int     `json:"sent"`
-	Received    int     `json:"received"`
-	Loss        float64 `json:"loss"`
-	Min         float64 `json:"min"`
-	Avg         float64 `json:"avg"`
-	Max         float64 `json:"max"`
-	Jitter      float64 `json:"jitter"`
-	JitterPairs int     `json:"jitter_pairs"`
+	InvalidCount      int      `json:"invalid_count"`
+	P50               *float64 `json:"p50"`
+	P95               *float64 `json:"p95"`
+	P99               *float64 `json:"p99"`
+	StdDev            *float64 `json:"stddev"`
+	NonresponseEvents int      `json:"nonresponse_events"`
+	LongestStreak     int      `json:"longest_streak"`
+	LongestSpan       float64  `json:"longest_span_s"`
+	TCPSent           int      `json:"tcp_sent"`
+	TCPReceived       int      `json:"tcp_received"`
+	TCPAvg            float64  `json:"tcp_avg"`
+	TCPMeasured       int      `json:"tcp_measured"`
+	ID                string   `json:"id"`
+	Sent              int      `json:"sent"`
+	Received          int      `json:"received"`
+	Loss              float64  `json:"loss"`
+	Min               float64  `json:"min"`
+	Avg               float64  `json:"avg"`
+	Max               float64  `json:"max"`
+	Jitter            float64  `json:"jitter"`
+	JitterPairs       int      `json:"jitter_pairs"`
 }
 type SpeedPhase struct {
 	Mbps     float64  `json:"mbps"`
@@ -120,6 +138,7 @@ type Speed struct {
 	At         time.Time  `json:"at"`
 }
 type Settings struct {
+	Reference    []string `json:"reference,omitempty"`
 	Provider     string   `json:"provider"`
 	Custom       []string `json:"custom"`
 	OoklaConsent bool     `json:"ookla_consent"`
@@ -130,25 +149,28 @@ type Settings struct {
 	Speed        bool     `json:"speed"`
 }
 type State struct {
-	Version       string            `json:"version"`
-	Running       bool              `json:"running"`
-	Phase         string            `json:"phase"`
-	Started       time.Time         `json:"started"`
-	Ended         time.Time         `json:"ended"`
-	Settings      Settings          `json:"settings"`
-	Config        Config            `json:"config"`
-	Targets       []Target          `json:"targets"`
-	Checks        []Check           `json:"checks"`
-	Samples       []Sample          `json:"samples"`
-	Stats         []Stats           `json:"stats"`
-	Routes        map[string]string `json:"routes"`
-	DNSTraces     []DNSTrace        `json:"dns_traces"`
-	Speed         *Speed            `json:"speed"`
-	SpeedProgress *SpeedProgress    `json:"speed_progress,omitempty"`
-	Findings      []Check           `json:"findings"`
-	Cancelled     bool              `json:"cancelled"`
-	Stopped       bool              `json:"stopped"`
-	SampleCount   int               `json:"sample_count"`
+	SpeedObservations []Check           `json:"speed_observations,omitempty"`
+	SpeedSamples      []Sample          `json:"speed_samples,omitempty"`
+	SpeedTargets      []Target          `json:"speed_targets,omitempty"`
+	Version           string            `json:"version"`
+	Running           bool              `json:"running"`
+	Phase             string            `json:"phase"`
+	Started           time.Time         `json:"started"`
+	Ended             time.Time         `json:"ended"`
+	Settings          Settings          `json:"settings"`
+	Config            Config            `json:"config"`
+	Targets           []Target          `json:"targets"`
+	Checks            []Check           `json:"checks"`
+	Samples           []Sample          `json:"samples"`
+	Stats             []Stats           `json:"stats"`
+	Routes            map[string]string `json:"routes"`
+	DNSTraces         []DNSTrace        `json:"dns_traces"`
+	Speed             *Speed            `json:"speed"`
+	SpeedProgress     *SpeedProgress    `json:"speed_progress,omitempty"`
+	Findings          []Check           `json:"findings"`
+	Cancelled         bool              `json:"cancelled"`
+	Stopped           bool              `json:"stopped"`
+	SampleCount       int               `json:"sample_count"`
 }
 type App struct {
 	mu     sync.Mutex
@@ -169,6 +191,8 @@ func (a *App) liveSnapshot() []byte {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	s := a.s
+	s.SpeedObservations = speedObservations(s)
+	s.SpeedSamples = nil
 	s.DNSTraces = append([]DNSTrace(nil), s.DNSTraces...)
 	for i := range s.DNSTraces {
 		s.DNSTraces[i].History = nil
@@ -190,6 +214,10 @@ func (a *App) liveSnapshot() []byte {
 }
 func (a *App) phase(p string) { a.edit(func(s *State) { s.Phase = p }) }
 func (a *App) check(c Check) {
+	if c.At == nil {
+		now := time.Now()
+		c.At = &now
+	}
 	a.edit(func(s *State) {
 		s.Checks = append(s.Checks, c)
 		if len(s.Checks) > maxChecks {
@@ -360,25 +388,7 @@ func targets(c Config, set Settings) []Target {
 	return t
 }
 func sample(ctx context.Context, t []Target) Sample {
-	s := Sample{Time: time.Now(), Values: map[string]Echo{}, TCP: map[string]bool{}}
-	var wg sync.WaitGroup
-	var mu sync.Mutex
-	for _, x := range t {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			r := ping(x.IP, 128, 1500, 32, false)
-			mu.Lock()
-			s.Values[x.ID] = r
-			mu.Unlock()
-		}()
-		if !strings.HasPrefix(x.ID, "gw") && !strings.HasPrefix(x.ID, "custom") {
-			wg.Add(1)
-			go func() { defer wg.Done(); ok := tcp(ctx, x.IP); mu.Lock(); s.TCP[x.ID] = ok; mu.Unlock() }()
-		}
-	}
-	wg.Wait()
-	return s
+	return probeSample(ctx, t, true, "monitor", ping)
 }
 func statsFor(t []Target, s []Sample) []Stats {
 	out := []Stats{}
@@ -389,7 +399,11 @@ func statsFor(t []Target, s []Sample) []Stats {
 		var lastOK bool
 		for _, row := range s {
 			r, exists := row.Values[x.ID]
-			if !exists {
+			if !exists || r.Invalid {
+				if exists && r.Invalid {
+					st.InvalidCount++
+				}
+				lastOK = false
 				continue
 			}
 			st.Sent++
@@ -420,6 +434,7 @@ func statsFor(t []Target, s []Sample) []Stats {
 		if pairs > 0 {
 			st.Jitter /= float64(pairs)
 		}
+		enrichStats(&st, x, s)
 		out = append(out, st)
 	}
 	return out
@@ -452,15 +467,25 @@ func findings(s State) []Check {
 				pubs = append(pubs, v)
 			}
 		}
-		allbad := 0
+		allbad, comparable, available := 0, 0, 0
 		for _, row := range s.Samples {
-			if !row.TCP["cf"+f] && !row.TCP["gg"+f] && !row.Values["cf"+f].OK && !row.Values["gg"+f].OK {
+			p, pok := row.Values["cf"+f]
+			q, qok := row.Values["gg"+f]
+			tc, tcok := row.TCP["cf"+f]
+			tg, tgok := row.TCP["gg"+f]
+			if p.OK || q.OK || tc || tg || row.TCPDetail["cf"+f].Status == "refused" || row.TCPDetail["gg"+f].Status == "refused" {
+				available++
+				continue
+			}
+			if pok && qok && !p.Invalid && !q.Invalid && tcok && tgok {
 				allbad++
+				comparable++
 			}
 		}
+
 		if allbad > 0 {
 			label := "Výpadky dosažitelnosti IPv" + f
-			detail := fmt.Sprintf("%d z %d vzorků bez ICMP i TCP odpovědi od obou veřejných cílů. Nelze určit přesný bod závady.", allbad, len(s.Samples))
+			detail := fmt.Sprintf("%d z %d vzorků bez ICMP i TCP odpovědi od obou veřejných cílů. Nelze určit přesný bod závady.", allbad, comparable+available)
 			if gw != nil && gw.Received > 0 && gw.Loss == 0 {
 				detail += " Brána odpovídala ve všech vzorcích; podezření na úsek za bránou, WAN, filtrování nebo směrování."
 			}
@@ -473,8 +498,10 @@ func findings(s State) []Check {
 				detail += " Chybí výchozí IPv6 trasa; IPv6 nemusí být poskytováno."
 			}
 			add("reach"+f, label, sev, detail)
+		} else if available == len(s.Samples) {
+			add("reach"+f, "Dosažitelnost IPv"+f, "ok", "V každém uchovaném vzorku přišla alespoň jedna ICMP nebo TCP odpověď od veřejného cíle (včetně odmítnutí TCP).")
 		} else {
-			add("reach"+f, "Dosažitelnost IPv"+f, "ok", "V každém vzorku odpověděl alespoň jeden veřejný cíl přes ICMP nebo TCP.")
+			add("reach"+f, "Dosažitelnost IPv"+f, "info", "Některé vzorky nemají úplné ICMP a TCP údaje; výpadek nelze potvrdit ani vyloučit.")
 		}
 		if gw != nil && gw.Loss > 0 {
 			add("gw"+f, "Odezva místní brány IPv"+f, "info", fmt.Sprintf("%.1f %% neúspěšných ICMP sond; router může ICMP omezovat. Porovnejte s veřejnými cíli.", gw.Loss))
@@ -488,6 +515,9 @@ func findings(s State) []Check {
 	dnsOK, dnsN := 0, 0
 	httpsOK, httpsN := 0, 0
 	for _, c := range s.Checks {
+		if c.ID == "speed-preflight" {
+			out = append(out, c)
+		}
 		if c.ID == "dns-system" {
 			dnsN++
 			if c.Status == "ok" {
@@ -512,6 +542,14 @@ func findings(s State) []Check {
 	if httpsN > 0 && httpsOK < httpsN {
 		add("https", "HTTPS nedostupné nebo nestandardní", "warn", "Ověřte DNS, TLS, čas systému, proxy, firewall nebo přihlašovací portál. Test používá přímé spojení.")
 	}
+	for _, st := range s.Stats {
+		if st.InvalidCount > 0 {
+			add("local-probe-"+st.ID, "Měřicí chyba · "+st.ID, "info", fmt.Sprintf("%d lokálních chyb sond bylo vyloučeno z výpočtu neodpovědí.", st.InvalidCount))
+		}
+	}
+	for _, r := range s.DNSTraces {
+		out = append(out, routeEvidence(r)...)
+	}
 	if s.Speed != nil {
 		for _, p := range []struct {
 			name string
@@ -524,6 +562,7 @@ func findings(s State) []Check {
 			}
 		}
 	}
+	out = append(out, speedObservations(s)...)
 	return out
 }
 func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
@@ -537,13 +576,14 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 			if ctx.Err() == nil && s.Speed != nil && (s.Speed.Download.Error != "" || s.Speed.Upload.Error != "") {
 				s.Phase = "Dokončeno s chybou speedtestu"
 			}
+			s.SpeedObservations = speedObservations(*s)
 			s.Findings = findings(*s)
 			a.cancel = nil
 		})
 	}()
 	if onlySpeed {
 		a.phase("Speedtest")
-		sp := a.measure(ctx, set)
+		sp := a.measureObserved(ctx, set, onlySpeed)
 		a.edit(func(s *State) { s.Speed = &sp })
 		return
 	}
@@ -551,7 +591,10 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 	c := inspect(ctx)
 	t := targets(c, set)
 	custom, checks := resolveCustom(ctx, set)
+	refs, refChecks := resolveReferences(ctx, set)
 	t = append(t, custom...)
+	t = append(t, refs...)
+	checks = append(checks, refChecks...)
 	for _, ck := range checks {
 		a.check(ck)
 	}
@@ -561,7 +604,7 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 	}
 	if set.Minutes == -1 && set.Speed && ctx.Err() == nil {
 		a.phase("Úvodní Ookla speedtest (před monitoringem)")
-		sp := a.measure(ctx, set)
+		sp := a.measureObserved(ctx, set, onlySpeed)
 		a.edit(func(s *State) { s.Speed = &sp })
 	}
 	if ctx.Err() != nil {
@@ -577,7 +620,7 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			a.traceDNS(traceCtx, append(dnsTargets(c, set), custom...), time.Duration(set.Interval)*time.Second, ping)
+			a.traceDNS(traceCtx, append(append(dnsTargets(c, set), custom...), refs...), max(10*time.Second, time.Duration(set.Interval)*time.Second), ping)
 		}()
 	}
 	end := time.Now().Add(time.Duration(set.Minutes) * time.Minute)
@@ -589,7 +632,7 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		ticker := time.NewTicker(30 * time.Second)
+		ticker := time.NewTicker(15 * time.Second)
 		defer ticker.Stop()
 		for {
 			select {
@@ -627,6 +670,9 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 	for ctx.Err() == nil {
 		start := time.Now()
 		row := sample(ctx, t)
+		if ctx.Err() != nil {
+			break
+		}
 		a.edit(func(s *State) {
 			s.Samples = append(s.Samples, row)
 			s.SampleCount++
@@ -639,7 +685,7 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 		if set.Minutes != -1 && time.Now().After(end) {
 			break
 		}
-		wait := time.Duration(set.Interval)*time.Second - time.Since(start)
+		wait := jitteredInterval(time.Duration(set.Interval)*time.Second) - time.Since(start)
 		if wait < 0 {
 			wait = 0
 		}
@@ -656,7 +702,7 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 	wg.Wait()
 	if set.Minutes != -1 && set.Speed && ctx.Err() == nil {
 		a.phase("Speedtest")
-		sp := a.measure(ctx, set)
+		sp := a.measureObserved(ctx, set, onlySpeed)
 		a.edit(func(s *State) { s.Speed = &sp })
 	}
 }
@@ -676,6 +722,15 @@ func (a *App) start(set Settings, onlySpeed bool) bool {
 			a.s.Started = time.Now()
 		}
 		a.s.Speed = nil
+		a.s.SpeedSamples = nil
+		a.s.SpeedTargets = nil
+		var retained []Check
+		for _, c := range a.s.Checks {
+			if c.ID != "speed-preflight" {
+				retained = append(retained, c)
+			}
+		}
+		a.s.Checks = retained
 		a.s.Ended = time.Time{}
 		a.s.Cancelled = false
 		a.s.Stopped = false
@@ -689,7 +744,7 @@ func csvReport(s State) []byte {
 	b.WriteString("\xef\xbb\xbf")
 	w := csv.NewWriter(&b)
 	w.Comma = ';'
-	w.Write([]string{"time", "target", "ip", "icmp_success", "rtt_ms", "tcp_443", "error"})
+	w.Write([]string{"time", "target", "ip", "icmp_success", "rtt_ms", "tcp_443", "error", "probe_at", "call_duration_ms", "local_error", "tcp_at", "tcp_connect_ms", "tcp_status", "phase"})
 	for _, row := range s.Samples {
 		for _, t := range s.Targets {
 			r, ok := row.Values[t.ID]
@@ -704,7 +759,13 @@ func csvReport(s State) []byte {
 			if v, ok := row.TCP[t.ID]; ok {
 				tcpS = strconv.FormatBool(v)
 			}
-			w.Write([]string{row.Time.Format(time.RFC3339Nano), t.Label, t.IP, strconv.FormatBool(r.OK), ms, tcpS, r.Error})
+			p, exists := row.TCPDetail[t.ID]
+			ta, tm := "", ""
+			if exists {
+				ta = p.At.Format(time.RFC3339Nano)
+				tm = fmt.Sprint(p.MS)
+			}
+			w.Write([]string{row.Time.Format(time.RFC3339Nano), t.Label, t.IP, strconv.FormatBool(r.OK), ms, tcpS, r.Error, echoTime(r, row.Time).Format(time.RFC3339Nano), fmt.Sprint(r.DurationMS), strconv.FormatBool(r.Invalid), ta, tm, p.Status, row.Phase})
 		}
 	}
 	w.Flush()
@@ -718,6 +779,9 @@ func report(b []byte) []byte {
 	put := func(n string, b []byte) { w, _ := z.Create(n); w.Write(b) }
 	put("report.json", b)
 	put("samples.csv", csvReport(s))
+	if len(s.SpeedSamples) > 0 {
+		put("speed-latency.csv", csvReport(State{Targets: s.SpeedTargets, Samples: s.SpeedSamples}))
+	}
 	var lines strings.Builder
 	fmt.Fprintf(&lines, "NetAnalystic %s\nStart: %s\nEnd: %s\nPhase: %s\nEndpoint samples retained: %d / %d; up to %d checks; last %d complete trace rounds per target.\n\n", version, s.Started, s.Ended, s.Phase, len(s.Samples), s.SampleCount, maxChecks, historyLimit)
 	for _, f := range s.Findings {
@@ -816,7 +880,7 @@ func main() {
 				}
 			}
 			if path == "start" {
-				if e := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&s); e != nil || !(s.Minutes == -1 || s.Minutes == 0 || s.Minutes == 1 || s.Minutes == 5 || s.Minutes == 15 || s.Minutes == 30) || !(s.Interval == 2 || s.Interval == 5 || s.Interval == 10) {
+				if e := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&s); e != nil || !(s.Minutes == -1 || s.Minutes == 0 || s.Minutes == 1 || s.Minutes == 5 || s.Minutes == 15 || s.Minutes == 30) || !(s.Interval == 1 || s.Interval == 2 || s.Interval == 5 || s.Interval == 10) {
 					http.Error(w, "Invalid settings", 400)
 					return
 				}
@@ -826,6 +890,10 @@ func main() {
 			}
 			if s.Provider != "ookla-cli" {
 				http.Error(w, "Invalid provider", 400)
+				return
+			}
+			if err := validateReferences(s); err != nil {
+				http.Error(w, err.Error(), 400)
 				return
 			}
 			if err := validateCustom(s); err != nil {

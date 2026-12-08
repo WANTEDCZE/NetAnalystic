@@ -80,7 +80,7 @@ func (d *pdfLayout) next() {
 		d.page.Reset()
 	}
 	d.rect(0, 798, 595, 44, "0.06 0.16 0.23")
-	d.text(36, 815, 16, "F2", "1 1 1", "NetAnalystic 2.1.1")
+	d.text(36, 815, 16, "F2", "1 1 1", "NetAnalystic 2.2.1")
 	d.text(36, 780, 9, "F1", "0.30 0.36 0.42", "DIAGNOSTICKÝ REPORT  |  "+d.stamp)
 	d.y = 755
 }
@@ -173,6 +173,8 @@ func pdfReport(s State) []byte {
 	d.line(fmt.Sprintf("Vzorky: %d / %d | interval: %d s | IPv6: %s", len(s.Samples), s.SampleCount, s.Settings.Interval, choose(s.Settings.IPv6, "ano", "ne")))
 	d.line("Statistiky cílů: nejvýše 10 000 posledních vzorků. Hop statistiky: celá relace.")
 	d.line("ICMP bez odpovědi nemusí znamenat ztrátu přeposílaného provozu.")
+	d.line("ICMP: Windows RTT v celých ms. TCP: čas navázání spojení; ne ICMP RTT.")
+	d.line("P50/P95/P99: nearest-rank z úspěšných sond. Lokální chyby vyloučeny.")
 	d.section("Automatické vyhodnocení")
 	if len(s.Findings) == 0 {
 		d.line("Zatím není dostatek výsledků nebo nebyla zjištěna odchylka.")
@@ -217,12 +219,17 @@ func pdfReport(s State) []byte {
 				break
 			}
 		}
-		d.ensure(35)
+		d.ensure(78)
 		d.line(label)
 		if st.Received > 0 {
 			d.line(fmt.Sprintf("  Odp. %d/%d | bez odp. %.1f %% | min/prům/max %.1f/%.1f/%.1f ms | jitter %s ms", st.Received, st.Sent, st.Loss, st.Min, st.Avg, st.Max, statMS(st.Jitter, st.JitterPairs > 0)))
 		} else {
-			d.line(fmt.Sprintf("  Odp. %d/%d | bez odp. %.1f %% | RTT —", st.Received, st.Sent, st.Loss))
+			d.line(fmt.Sprintf("  Odp. %d/%d | bez odp. %s | RTT —", st.Received, st.Sent, choose(st.Sent > 0, fmt.Sprintf("%.1f %%", st.Loss), "—")))
+		}
+		d.line(fmt.Sprintf("  P50/P95/P99: %s/%s/%s ms | směrodatná odchylka %s ms", msPDF(st.P50), msPDF(st.P95), msPDF(st.P99), msPDF(st.StdDev)))
+		d.line(fmt.Sprintf("  Série neodpovědí: %d | nejdelší: %d sond (rozpětí %.1f s) | lokální chyby %d", st.NonresponseEvents, st.LongestStreak, st.LongestSpan, st.InvalidCount))
+		if st.TCPSent > 0 {
+			d.line(fmt.Sprintf("  TCP/443: %d/%d navázáno | prům. čas spojení %s ms", st.TCPReceived, st.TCPSent, statMS(st.TCPAvg, st.TCPMeasured > 0)))
 		}
 	}
 	for _, r := range s.DNSTraces {
@@ -255,9 +262,20 @@ func pdfReport(s State) []byte {
 			}
 			d.line(fmt.Sprintf("%2d   %4d   %5d/%-5d   %6.1f%%   %6s/%6s/%6s       %s", h.TTL, h.Round, a.Replies, a.Sent, loss, msPDF(a.MinMS), msPDF(a.AvgMS), msPDF(a.MaxMS), msPDF(a.JitterMS)))
 			d.line("     IP: " + ips)
+			grouped := responderRTT(r, h.TTL)
+			if len(grouped) > 1 {
+				d.line("     Odezvy podle IP (uchovaná dokončená kola):")
+				for _, v := range grouped[:min(8, len(grouped))] {
+					d.line(fmt.Sprintf("     %s | %d odp. | %.0f/%.1f/%.0f ms", v.IP, v.Count, v.Min, v.Avg, v.Max))
+				}
+				if len(grouped) > 8 {
+					d.line(fmt.Sprintf("     Dalších IP: %d (viz surová data)", len(grouped)-8))
+				}
+			}
 		}
 		d.gap()
 		if len(r.History) > 0 {
+			d.ensure(100)
 			d.line("Poslední dokončená kola: čas | stav | RTT cíle (ms)")
 			for _, round := range r.History[max(0, len(r.History)-5):] {
 				var rtt *float64
@@ -280,7 +298,8 @@ func pdfReport(s State) []byte {
 		var points []plotPoint
 		for _, row := range s.Samples {
 			p := plotPoint{Time: row.Time}
-			if e, ok := row.Values[t.ID]; ok {
+			if e, ok := row.Values[t.ID]; ok && !e.Invalid {
+				p.Time = echoTime(e, row.Time)
 				p.Loss = !e.OK
 				if e.OK {
 					v := e.MS
@@ -293,6 +312,9 @@ func pdfReport(s State) []byte {
 		}
 		if len(points) > 0 {
 			d.plot(t.Label+" | "+t.IP, points, "Červená: neúspěšná sonda; šedá: neměřeno.")
+			if t.ID == "cf4" {
+				d.histogram(t.Label, points)
+			}
 			charts++
 		}
 	}
@@ -317,6 +339,35 @@ func pdfReport(s State) []byte {
 	}
 	if charts == 0 {
 		d.line("Zatím není dostupná historie pro vykreslení grafů.")
+	}
+	if len(s.SpeedSamples) > 0 {
+		d.section("Nezávislá odezva během speedtestu")
+		d.line("Oddělené ICMP měření před, při a po Ookle. Zátěž vytváří speedtest.")
+		d.line("Horní značky: modrá download, fialová upload, šedá ostatní fáze.")
+		for _, ck := range speedObservations(s) {
+			d.line(ck.Label)
+			d.line(ck.Detail)
+		}
+		for _, t := range s.SpeedTargets {
+			var points []plotPoint
+			for _, r := range s.SpeedSamples {
+				p := plotPoint{Time: r.Time, Phase: r.Phase}
+				if e, ok := r.Values[t.ID]; ok && !e.Invalid {
+					p.Time = echoTime(e, r.Time)
+					p.Loss = !e.OK
+					if e.OK {
+						v := e.MS
+						p.RTT = &v
+					}
+				} else {
+					p.Missing = true
+				}
+				points = append(points, p)
+			}
+			if len(points) > 0 {
+				d.plot(t.Label+" | "+t.IP, points, "Červená: neodpověď; šedá: neměřeno.")
+			}
+		}
 	}
 	d.section("Konfigurace a kontroly")
 	if s.Config.Error != "" {
@@ -386,6 +437,7 @@ type plotPoint struct {
 	RTT     *float64
 	Loss    bool
 	Missing bool
+	Phase   string
 }
 
 func (d *pdfLayout) plot(label string, points []plotPoint, legend string) {
@@ -422,6 +474,16 @@ func (d *pdfLayout) plot(label string, points []plotPoint, legend string) {
 		px := x + w*p.Time.Sub(start).Seconds()/span
 		if start.Equal(end) {
 			px = x + w/2
+		}
+		if p.Phase != "" {
+			color := "0.55 0.60 0.65"
+			if p.Phase == "download" {
+				color = "0.16 0.40 0.82"
+			}
+			if p.Phase == "upload" {
+				color = "0.58 0.36 0.73"
+			}
+			d.rect(px, y+h+2, 2, 4, color)
 		}
 		if p.Missing {
 			d.rect(px, y-8, 1.3, 5, "0.55 0.60 0.65")
@@ -485,9 +547,11 @@ func (d *pdfLayout) hopMap(r DNSTrace) {
 					continue
 				}
 				switch {
+				case len(hop.Probes) > 0 && validProbeCount(hop) == 0:
+					color = "0.92 0.93 0.94"
 				case hop.Replies == 0:
 					color = "0.78 0.20 0.20"
-				case hop.Replies < hopProbes:
+				case hop.Replies < validProbeCount(hop) || (len(hop.Probes) == 0 && hop.Replies < hopProbes):
 					color = "0.58 0.36 0.73"
 				case hop.AvgMS == nil:
 					color = "0.92 0.93 0.94"
@@ -509,4 +573,40 @@ func (d *pdfLayout) hopMap(r DNSTrace) {
 	d.y -= 18
 	d.line("Sloupce představují kola, ne stejně dlouhé časové intervaly.")
 	d.line("Neodpovídající mezilehlý hop nemusí znamenat poruchu přeposílání.")
+}
+
+// Compact fixed-bin distribution for the primary reference destination. Only successful RTTs.
+func (d *pdfLayout) histogram(label string, points []plotPoint) {
+	limits := []float64{10, 20, 50, 100, 200, math.Inf(1)}
+	names := []string{"0–10", "10–20", "20–50", "50–100", "100–200", "200+"}
+	counts := make([]int, len(limits))
+	n, largest := 0, 0
+	for _, p := range points {
+		if p.RTT == nil || *p.RTT < 0 || math.IsNaN(*p.RTT) || math.IsInf(*p.RTT, 0) {
+			continue
+		}
+		for i, l := range limits {
+			if *p.RTT < l {
+				counts[i]++
+				largest = max(largest, counts[i])
+				n++
+				break
+			}
+		}
+	}
+	if n == 0 {
+		return
+	}
+	d.ensure(148)
+	d.line("Rozdělení RTT: " + label + fmt.Sprintf(" | %d úspěšných sond", n))
+	x, y := 78., d.y-80
+	w := 469. / 6
+	for i, c := range counts {
+		height := 64 * float64(c) / float64(largest)
+		d.rect(x+float64(i)*w+8, y, w-16, height, "0.18 0.61 0.53")
+		d.text(x+float64(i)*w+10, y+height+3, 8, "F1", "0.30 0.36 0.42", fmt.Sprint(c))
+		d.text(x+float64(i)*w+7, y-12, 8, "F1", "0.30 0.36 0.42", names[i])
+	}
+	d.y = y - 22
+	d.line("Intervaly v ms: dolní hranice včetně, horní bez ní.")
 }

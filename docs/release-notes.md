@@ -1,3 +1,5 @@
+> Historická dokumentace verze 2.1.1. Aktuální metodiku a vydání 2.2.0 popisuje [README](../README.md).
+
 ## NetAnalystic 2.1.1 – Customer Edition
 
 Testovací vydání pro Windows 10/11 x64, založené přímo na verzi 2.1.0.

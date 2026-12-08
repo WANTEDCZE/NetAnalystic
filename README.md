@@ -1,129 +1,64 @@
-# NetAnalystic 2.1.1
+# NetAnalystic 2.2.1 – Precision Engine
 
-![Version](https://img.shields.io/badge/version-2.1.1-0f766e) ![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-2563eb) ![Go](https://img.shields.io/badge/Go-1.23%2B-00ADD8) ![Status](https://img.shields.io/badge/status-testing-orange)
+**Oprava 2.2.1:** automatická aktualizace již nepřestránkovává nezměněné nastavení a neruší výběr délky monitoringu ani intervalu sond. Živý detail historie odkládá překreslení při výběru rozsahu.
 
-**Desktopový nástroj pro diagnostiku internetového připojení.** NetAnalystic pomáhá zákazníkovi zaznamenat výpadky, kolísání odezvy a problémy s dostupností služeb i v situaci, kdy běžný dohled poskytovatele nezobrazuje jednoznačnou závadu. Technik získá podrobný report pro další analýzu.
+Desktopová diagnostická aplikace pro Windows 10/11 x64. Tato větev vychází z **2.1.1 Customer Edition**, nikoli z dřívější experimentální verze 2.2 s archivem relací. Prioritou je kvalita měření a interpretace výsledků, nikoli větší počet záložek.
 
-![Stav připojení – ukázková data](docs/images/overview.png)
+## Stažení a spuštění
 
-## Obsah
+V GitHub Releases vyberte `NetAnalystic-2.2.1-Precision-x64.exe`. Program je přenosný, vyžaduje Microsoft Edge WebView2 Runtime. V běžném provozu nepotřebuje administrátorská práva. Ookla CLI 1.2.0 je zabudováno podle potvrzení držitele distribučního oprávnění. Spuštění speedtestu zůstává výslovným úkonem uživatele s informací o podmínkách a údajích zpracovávaných Ooklou.
 
-- [Funkce](#funkce)
-- [Novinky 2.1.1](#novinky-211)
-- [Požadavky a spuštění](#požadavky-a-spuštění)
-- [Jak měřit](#jak-měřit)
-- [Výsledky a reporty](#výsledky-a-reporty)
-- [Kompilace](#kompilace)
-- [Testy](#testy)
-- [Soukromí, licence a omezení](#soukromí-licence-a-omezení)
+## Co je nové
 
-## Funkce
-
-| Oblast | Popis |
+| Oblast | Implementace |
 | --- | --- |
-| Diagnostika | Síťová konfigurace, brána, veřejné cíle, DNS, TCP, HTTPS, MTU a dostupné Wi-Fi údaje |
-| Monitoring | Průběžné měření do ručního zastavení nebo časovaný test |
-| Statistiky | Min./prům./max. RTT, jitter, neodpovědi, počty sond |
-| Trasy | Opakovaný traceroute, až 30 hopů, 3 sondy na hop, změny IP a detail historie |
-| Cíle | Automatické cíle a až pět vlastních IP adres nebo domén; volitelné IPv6 |
-| Speedtest | Živé měření Ookla, automatický server, rychlosti, ping, jitter a dostupná odezva pod zátěží; Ookla CLI 1.2.0 je zabudována přímo do EXE |
-| GUI | Samostatné Win32/WebView2 okno, tmavý vzhled, levý panel, adaptivní stránkování |
-| Export | PDF s grafy a technický ZIP s podrobnými údaji |
+| Časování | Čas zahájení jednotlivé ICMP/TCP sondy, monotónní měření doby volání, skutečný RTT z Windows API |
+| TCP 443 | Výsledek připojení, doba navázání, timeout, odmítnutí, další chyby; nejedná se o ICMP RTT |
+| Statistika | Min/průměr/max/jitter, P50/P95/P99 (nearest-rank), směrodatná odchylka populace, počty sérií neodpovědí a nejdelší série |
+| Spolehlivost | Lokální chyby ICMP se nezahrnují do jmenovatele; neúplné a zrušené sondy nejsou důkazem nedostupnosti |
+| Traceroute | Korelace sousedních dokončených kol, stejných sad IP a změn RTT; samostatná statistika odpovídajících IP v detailu historie |
+| Ookla | Snímek provozu a chyb fyzických adaptérů před testem; nezávislé referenční ICMP sondy před, během a po testu, oddělené od běžného monitoringu |
+| ISP | Až tři volitelné IP adresy/domény poskytovatele, ICMP, TCP/443 a trasa; bez přednastavených interních adres |
+| Report | Rozšířené metriky, skutečné časové značky, mapa hopů, histogram RTT hlavního veřejného cíle, grafy nezávislé odezvy a značky fází speedtestu |
 
-## Novinky 2.1.1
+## Použití
 
-Toto vydání vychází z 2.1.0. Prioritou je srozumitelný stav připojení, jednodušší zahájení diagnostiky a vizualizace časové historie v PDF. Přibyla samostatná sekce Reporty.
+1. Spusťte diagnostiku za podmínek, při kterých se problém objevuje.
+2. Zvolte délku a cílový interval (1, 2, 5 nebo 10 sekund), IPv6, průběžnou analýzu tras a volitelný speedtest.
+3. Podle potřeby vložte až 5 vlastních cílů a až 3 referenční cíle ISP. Pro referenční cíle vybírejte oprávněně používané servery s ICMP a službou TCP/443. Neúspěšný TCP test na uzavřeném portu není porucha připojení.
+4. Nechte test běžet během výpadku, v případě potřeby otevřete historii jednotlivého hopu nebo cíle.
+5. Zastavte test a exportujte PDF nebo ZIP. ZIP obsahuje JSON, CSV jednotlivých sond a je-li k dispozici, `speed-latency.csv` s nezávislou odezvou během Ookly.
 
-![Nastavení měření](docs/images/settings.png)
+### Ukázka
 
-## Požadavky a spuštění
+[Ukázkový PDF report (syntetická data, verze 2.2.0; formát nezměněn)](docs/sample-report.pdf)
 
-- Windows 10 nebo 11, x64.
-- Microsoft Edge [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
-- Aplikace se spouští bez instalace; běžný prohlížeč pro měření není potřeba.
-- Ookla Speedtest CLI 1.2.0 pro Windows x64 je součástí tohoto oprávněného sestavení. Není nutné samostatně instalovat nebo kopírovat `speedtest.exe`. Stáhněte hlavní EXE v sekci [Releases](../../releases).
+## Metodika
 
-Balíček je připraven podle potvrzení provozovatele, že jde o oprávněné sestavení. Rozsah zveřejnění a distribuce musí odpovídat uděleným právům.
+- ICMP RTT je z Windows API a má milisekundové rozlišení. Doba volání API zahrnuje režii a není přesnější náhradou RTT. TCP je doba navázání spojení měřená monotónními hodinami.
+- ICMP/TCP koncové sondy běží souběžně s omezením na 8 rozpracovaných sond v jednom vzorku. Interval je cílová hodnota s náhodnou odchylkou ±10 %; další kolo nezačíná, dokud předchozí nedoběhne. Skutečné intervaly mohou být delší, zejména při timeoutech a větším počtu cílů. Aplikační kontrola DNS/HTTPS se opakuje přibližně po 15 sekundách; při dlouhé kontrole se interval prodlužuje.
+- Trasy používají nativní ICMP sondy, 3 na TTL, až 30 TTL a nejvýše 4 souběžné trasy. Pauza mezi koly je nejméně 10 sekund. IP adresy se mohou měnit; kumulativní statistika podle TTL může kombinovat různé uzly, zatímco detail seskupuje úspěšné sondy podle skutečného respondéra. Neodpovědi nelze spolehlivě přiřadit konkrétní IP.
+- Jitter koncového cíle = průměr absolutních rozdílů RTT mezi sousedními úspěšnými sondami bez mezery. Jitter hopu = rozdíl průměrného RTT sousedních úspěšných kol se stejnou sadou IP. Jde o odlišné agregace, ne o jednosměrnou latenci. Percentily zahrnují jen úspěšné RTT; P99 při malém počtu vzorků je nestabilní. Rozpětí série neodpovědí je rozdíl časů prvního a posledního vzorku, nikoli přesná délka výpadku.
+- Korelace tras: mezilehlá neodpověď při plné odpovědi cíle ve stejném kole může znamenat omezené ICMP odpovědi. Společný nárůst RTT o nejméně 20 ms se porovnává u sousedních kol se stejnou sadou respondentů. Sondy jednotlivých TTL nejsou současné; výsledky jsou indicie, ne důkaz vadného routeru.
+- Kontrola před Ooklou je krátký snímek počitadel aktivních fyzických adaptérů; nad 5 Mb/s či při přírůstku chyb je vydáno orientační upozornění. Neslouží k určení tarifu ani identifikaci procesu. V průběhu Ookly se nezávisle měří ICMP k bráně, veřejným IPv4 cílům a dostupným referenčním cílům. Kola protínající změnu pozorované fáze jsou označena jako transition a nepočítají se do fázových mediánů. Fáze vychází z přijatých událostí Ookla CLI; nejde o přesné hranice na úrovni paketů. Porovnání mediánů se zobrazuje při nejméně třech úspěšných sondách v každé porovnávané fázi.
+- Statistika cílů: posledních 10 000 vzorků, live náhled posledních 180. Historie tras: 240 dokončených kol, mapa PDF posledních 60. Kumulativní statistika TTL za relaci. Trvalý archiv relací není v této větvi.
 
-## Jak měřit
+## Sestavení
 
-1. Otevřete **Spustit a nastavit**. Zvolte délku, interval, IPv6, analýzu tras a případně vlastní cíle.
-2. Klikněte na **Spustit diagnostiku**. Nechte měření běžet během projevů potíží.
-3. Sledujte **Stav připojení**, **Graf odezvy**, **Statistiky cílů** a **Trasy a hopy**. Kliknutí na graf nebo hop otevře podrobnou historii.
-4. Volitelně spusťte **Ookla Speedtest** – průběh i výsledek jsou přímo v aplikaci. Test zatěžuje linku.
-5. Ukončete měření a v sekci **Reporty** uložte PDF nebo ZIP. Před sdílením zkontrolujte citlivé síťové údaje.
+Go 1.23+, `assets/speedtest.exe` originální autorizovaný soubor.
 
-Výchozí monitoring běží do ručního zastavení s intervalem 2 s. Traceroute se opakuje po dokončení předchozího průchodu, takže skutečný čas mezi koly může být delší.
-
-## Výsledky a reporty
-
-Hodnoty na hlavní obrazovce pro odezvu vycházejí z cíle Cloudflare DNS IPv4 (1.1.1.1). V podrobných statistikách jsou samostatné cíle a hopy. Cloudflare zde slouží jen jako diagnostický cíl, nikoliv speedtest.
-
-- **Ping / RTT:** doba odezvy v milisekundách. Min., průměr a max. vycházejí z odpovědí.
-- **Jitter:** kolísání odezvy; přesná metodika koncových cílů a hopů v [technickém návodu](docs/technical-guide.md).
-- **Neodpovědi:** podíl sond bez odpovědi. Neodpovídající mezilehlý hop sám o sobě neprokazuje závadu; důležitá je dostupnost koncového cíle a ostatních služeb.
-- **Pomlčka:** hodnota není dostupná, nejde o nulu.
-
-PDF obsahuje skutečné časové rozestupy odezvy jednotlivých cílů, graf RTT cíle traceroute a barevnou mapu hopů. Neodpovědi jsou odlišeny od nezměřených hodnot. Historie koncových cílů má limit 10 000 vzorků celé relace; historie každé trasy 240 dokončených kol, mapa PDF posledních 60 kol. Statistiky hopů jsou agregovány za relaci. Historie není trvale archivována, uložte si report před zahájením dalšího měření.
-
-**[Ukázkový PDF report se syntetickými daty](docs/sample-report.pdf)** · [Podrobný návod](docs/technical-guide.md)
-
-### Ookla Speedtest
-
-Živé hodnoty a fáze se načítají ze strojově čitelných událostí CLI. Následující snímky jsou z verze 2.1.0 s testovacími daty; funkcionalita zůstala v 2.1.1 zachována.
-
-![Průběh měření v 2.1.0](docs/images/ookla-progress-2.1.0.png)
-
-![Výsledek měření v 2.1.0](docs/images/ookla-result-2.1.0.png)
-
-## Kompilace
-
-Vyžaduje Go 1.23 nebo novější. Projekt nemá externí Go závislosti.
-
-**Windows:** v kořeni projektu spusťte `build.cmd`.
-
-**Linux / macOS (cross-build):**
-
-```sh
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o NetAnalystic-2.1.1-x64.exe .
+```powershell
+.\build.cmd
 ```
 
-Oba příkazy vytvoří kompletní přenosné EXE se zabudovaným Ookla CLI. Soubory `assets/speedtest.exe` a `assets/speedtest.md` jsou povinnou součástí zdrojového stromu. Zkompilované EXE patří do sekce Releases, nikoli do kořene repozitáře.
+nebo `GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o NetAnalystic-2.2.1-Precision-x64.exe .` na Linuxu.
 
-| Soubor | Účel |
-| --- | --- |
-| `main.go`, `routes.go`, `custom.go` | Diagnostické jádro, cíle a trasy |
-| `history.go`, `desktop_model.go` | Historie a statistiky |
-| `platform_windows.go` | Síťové API Windows |
-| `external.go`, `progress.go` | Ookla CLI a zpracování průběhu |
-| `assets/speedtest.exe`, `assets/speedtest.md` | Původní Ookla CLI 1.2.0 x64 a dokumentace |
-| `webview_windows.go`, `desktop_windows.go` | Desktopový host a nativní dialogy |
-| `ui.html` | Uživatelské rozhraní |
-| `pdf.go` | Lokální PDF reporty |
-| `tests/ui_smoke.py` | Offline test GUI v Chromiu |
-| `docs/` | Dokumentace, obrázky, ukázkový report |
+`go test -race ./...` testuje diagnostické výpočty a modelové případy. `python tests/ui_smoke.py` s Playwright Chromium testuje rozhraní s testovacími daty. GitHub Actions je připravené v `.github/workflows/ci.yml`. Vydání se nepublikuje automaticky.
 
-## Testy
+## Známá omezení a plán
 
-```sh
-go test ./...
-go test -race ./...  # Linux s podporou race detektoru
-```
+Toto je testovací sestavení, ne kalibrovaný měřicí přístroj. Kompilace, automatické testy a offline GUI byly provedeny na Linuxu. Skutečné Windows ICMP/IPv6, PowerShell počitadla, WebView2 a živý Ookla vyžadují praktické ověření. TCP/UDP traceroute, Paris traceroute/ECMP řízení toku, iPerf3, TWAMP/STAMP, měření CPU/VPN, samostatné kontinuální sledování Wi-Fi a adaptérů, automatické korelace s externím dohledem a laboratorní kalibrace nejsou v této verzi implementovány. DNS a HTTPS metody z 2.1.1 zůstávají zachovány. Nelze potvrdit přesné místo poruchy pouze z klientské perspektivy. Samotné EXE není digitálně podepsané.
 
-Offline test GUI (Python a Chromium):
+## Soukromí a licence
 
-```sh
-pip install -r tests/requirements.txt
-python -m playwright install chromium
-python tests/ui_smoke.py
-```
-
-GitHub Actions je nakonfigurováno pro Go testy, offline GUI test a kompilaci Windows x64 s integrovaným Ookla CLI. Výsledné EXE a kontrolní součet jsou k dispozici jako artefakt úspěšného běhu. Vydání se nepublikuje automaticky. Testovací data nejsou reálná zákaznická měření. Živé Windows síťové API, WebView2 a Ookla musí být ověřeny na skutečných Windows před produkční distribucí.
-
-## Soukromí, licence a omezení
-
-NetAnalystic generuje reporty lokálně. Reporty mohou obsahovat IP adresy, síťové konfigurace a Wi-Fi údaje. Ookla je externí měřicí služba s vlastními podmínkami a zásadami zpracování údajů. Její standardní CLI licence omezuje nekomerční použití; komerční nasazení a redistribuce vyžadují odpovídající oprávnění. Toto sestavení zahrnuje originální CLI a jeho dokumentaci podle potvrzení provozovatele; konkrétní smluvní oprávnění nejsou součástí repozitáře. Viz [Ookla EULA](https://www.speedtest.net/about/eula), [podmínky](https://www.speedtest.net/about/terms) a [soukromí](https://www.speedtest.net/about/privacy).
-
-Licence NetAnalystic nebyla stanovena; tento repozitář neuděluje automaticky open-source licenci. Ověřte vlastnictví a distribuční práva před zveřejněním. Aplikace není digitálně podepsaná. Pokud chybí oficiální `WebView2Loader.dll`, používá experimentální cestu načtení runtime; pro produkční vydání doporučujeme oficiální loader a test na čistých Windows 10/11. Nejde o garantovaný produkční build ani certifikované měření.
-
-Další informace: [Technický návod](docs/technical-guide.md) · [Changelog](CHANGELOG.md) ·
+Aplikace reporty automaticky neposílá. Obsahují IP adresy, síťovou konfiguraci, cíle, údaje o Wi-Fi a výsledky; sdílejte pouze s oprávněnou podporou. Ookla komunikuje s vlastní měřicí infrastrukturou. Před publikováním ověřte, že distribuční oprávnění pokrývá zvolený způsob zveřejnění a CI. Licence projektu NetAnalystic nebyla stanovena; bez rozhodnutí vlastníka ji neměníme.
