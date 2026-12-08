@@ -126,4 +126,4 @@ NetAnalystic generuje reporty lokálně. Reporty mohou obsahovat IP adresy, sí�
 
 Licence NetAnalystic nebyla stanovena; tento repozitář neuděluje automaticky open-source licenci. Ověřte vlastnictví a distribuční práva před zveřejněním. Aplikace není digitálně podepsaná. Pokud chybí oficiální `WebView2Loader.dll`, používá experimentální cestu načtení runtime; pro produkční vydání doporučujeme oficiální loader a test na čistých Windows 10/11. Nejde o garantovaný produkční build ani certifikované měření.
 
-Další informace: [Technický návod](docs/technical-guide.md) · [Changelog](CHANGELOG.md) · [Příprava vydání](docs/release-guide.md)
+Další informace: [Technický návod](docs/technical-guide.md) · [Changelog](CHANGELOG.md) ·
