@@ -120,4 +120,3 @@ GitHub Actions spouští Go testy, kompilaci Windows x64 a samostatné GUI testy
 
 [CHANGELOG](CHANGELOG.md) · [ROADMAP](ROADMAP.md) · [SECURITY](SECURITY.md) · [CONTRIBUTING](CONTRIBUTING.md) · [Licence komponent](THIRD-PARTY-NOTICES.md)
 
-Použijte **nový čistý repozitář**, nikoliv veřejnou změnu viditelnosti dřívějšího repozitáře s binárkou Ookly v historii. Před veřejným vydáním potvrďte oprávnění ke kódu a finální licenci, otestujte Windows 10 a 11 a projděte kontrolní seznam v [release guide](docs/release-guide.md). Aktuální kandidát není veřejně publikovaný.
