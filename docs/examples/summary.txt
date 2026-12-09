@@ -1,5 +1,5 @@
 DEMO: syntetická data, nikoli skutečné měření.
-NetAnalystic 3.0.0-rc.1
+NetAnalystic 3.0.0-rc.2
 Start: 2026-01-01 12:00:00 +0000 UTC
 End: 2026-01-01 12:01:59 +0000 UTC
 Phase: DEMO – syntetická data, nikoli měření

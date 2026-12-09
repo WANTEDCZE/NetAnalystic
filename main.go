@@ -25,7 +25,7 @@ import (
 //go:embed ui.html
 var assets embed.FS
 
-const version = "3.0.0-rc.1"
+const version = "3.0.0-rc.2.1"
 const maxSamples = 10000
 const maxChecks = 2000
 
@@ -138,6 +138,7 @@ type Speed struct {
 	At         time.Time  `json:"at"`
 }
 type Settings struct {
+	AutoArchive  bool     `json:"auto_archive,omitempty"`
 	Reference    []string `json:"reference,omitempty"`
 	Provider     string   `json:"provider"`
 	Custom       []string `json:"custom"`
@@ -149,6 +150,10 @@ type Settings struct {
 	Speed        bool     `json:"speed"`
 }
 type State struct {
+	AutoSaved         bool              `json:"auto_saved,omitempty"`
+	Recovered         bool              `json:"recovered,omitempty"`
+	SavedAt           *time.Time        `json:"saved_at,omitempty"`
+	ArchiveError      string            `json:"archive_error,omitempty"`
 	Demo              bool              `json:"demo,omitempty"`
 	Events            []NetworkEvent    `json:"events,omitempty"`
 	SpeedObservations []Check           `json:"speed_observations,omitempty"`
@@ -569,9 +574,23 @@ func findings(s State) []Check {
 	return out
 }
 func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
+	var checkpointDir string
+	stopCheckpoints := func() {}
+	if set.AutoArchive && !onlySpeed {
+		dir, err := archiveDir()
+		if err != nil {
+			a.edit(func(s *State) { s.ArchiveError = err.Error() })
+		} else {
+			checkpointDir = dir
+			cpctx, cancel := context.WithCancel(context.Background())
+			done := make(chan struct{})
+			go func() { defer close(done); a.checkpointLoop(cpctx, dir, checkpointInterval) }()
+			stopCheckpoints = func() { cancel(); <-done }
+		}
+	}
 	defer func() {
+		stopCheckpoints()
 		a.edit(func(s *State) {
-			s.Running = false
 			s.Ended = time.Now()
 			s.Stopped = ctx.Err() != nil && !onlySpeed && set.Minutes == -1 && s.SampleCount > 0
 			s.Cancelled = ctx.Err() != nil && !s.Stopped
@@ -581,6 +600,19 @@ func (a *App) run(ctx context.Context, set Settings, onlySpeed bool) {
 			}
 			s.SpeedObservations = speedObservations(*s)
 			s.Findings = findings(*s)
+			// Keep the session busy until the final checkpoint is saved.
+			if checkpointDir != "" {
+				at := time.Now()
+				saved := checkpointState(*s, at, true)
+				if err := saveArchive(checkpointDir, saved); err != nil {
+					s.ArchiveError = err.Error()
+				} else {
+					s.AutoSaved = true
+					s.SavedAt = &at
+					s.ArchiveError = ""
+				}
+			}
+			s.Running = false
 			a.cancel = nil
 		})
 	}()
@@ -720,11 +752,12 @@ func (a *App) start(set Settings, onlySpeed bool) bool {
 	if !onlySpeed {
 		a.s = State{Version: version, Settings: set, Started: time.Now(), Routes: map[string]string{}, Phase: "Spouštění"}
 	} else {
-		if a.s.Started.IsZero() || a.s.Demo {
+		if a.s.Started.IsZero() || a.s.Demo || a.s.Recovered {
 			a.s = State{Version: version, Routes: map[string]string{}}
 			a.s.Settings = set
 			a.s.Started = time.Now()
 		}
+		a.s.ArchiveError = ""
 		a.s.Speed = nil
 		a.s.SpeedSamples = nil
 		a.s.SpeedTargets = nil
@@ -960,7 +993,7 @@ func main() {
 				}
 			}
 			if path == "start" {
-				if e := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&s); e != nil || !(s.Minutes == -1 || s.Minutes == 0 || s.Minutes == 1 || s.Minutes == 5 || s.Minutes == 15 || s.Minutes == 30) || !(s.Interval == 1 || s.Interval == 2 || s.Interval == 5 || s.Interval == 10) {
+				if e := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&s); e != nil || !(s.Minutes == -1 || s.Minutes == 0 || s.Minutes == 1 || s.Minutes == 5 || s.Minutes == 15 || s.Minutes == 30 || s.Minutes == 60 || s.Minutes == 120 || s.Minutes == 360 || s.Minutes == 1440) || !(s.Interval == 1 || s.Interval == 2 || s.Interval == 5 || s.Interval == 10) {
 					http.Error(w, "Invalid settings", 400)
 					return
 				}

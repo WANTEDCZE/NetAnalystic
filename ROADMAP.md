@@ -10,10 +10,16 @@
 - [ ] Nativní test Windows 10/11, živé měření a kontrolované síťové poruchy.
 - [ ] Potvrzení licence, práv ke kódu a veřejného vydání.
 
+## 3.0.0 RC2
+
+- [x] Volitelné JSON checkpointy a obnova neúplné relace.
+- [x] Přechod z události do grafu cíle.
+- [x] Časované relace až 24 h.
+
 ## Další vývoj
 
-- [ ] SQLite s průběžným zápisem, retence a obnova po pádu.
-- [ ] Přiblížení grafů, jednotná časová osa, přechod na událost, pozastavení zobrazení.
+- [ ] SQLite s průběžným zápisem vzorků a konfigurovatelná retence.
+- [ ] Přiblížení grafů, jednotná časová osa, pokročilé pozastavení zobrazení.
 - [ ] TCP/UDP a Paris traceroute, ECMP, reverzní DNS/ASN.
 - [ ] Průběžné statistiky adaptérů a Wi-Fi, CPU/VPN.
 - [ ] iPerf3, TWAMP/STAMP, laboratorní kalibrace.

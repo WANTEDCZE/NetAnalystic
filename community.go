@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-// Archives are explicitly saved by the user; no telemetry or automatic retention.
+// Archives are saved manually or by explicit session opt-in; no telemetry.
 const archiveLimit = 30
 const archiveBytes = 32 << 20
 
@@ -22,13 +22,15 @@ var archiveMu sync.Mutex
 var archiveID = regexp.MustCompile(`^[0-9]{8}T[0-9]{15}Z$`)
 
 type ArchiveEntry struct {
-	ID      string    `json:"id"`
-	Started time.Time `json:"started"`
-	Ended   time.Time `json:"ended"`
-	Count   int       `json:"count"`
-	Demo    bool      `json:"demo"`
-	Stats   []Stats   `json:"stats"`
-	Targets []Target  `json:"targets"`
+	Recovered bool      `json:"recovered,omitempty"`
+	AutoSaved bool      `json:"auto_saved,omitempty"`
+	ID        string    `json:"id"`
+	Started   time.Time `json:"started"`
+	Ended     time.Time `json:"ended"`
+	Count     int       `json:"count"`
+	Demo      bool      `json:"demo"`
+	Stats     []Stats   `json:"stats"`
+	Targets   []Target  `json:"targets"`
 }
 
 func archiveDir() (string, error) {
@@ -95,7 +97,7 @@ func listArchives(dir string) ([]ArchiveEntry, error) {
 		if e != nil {
 			return nil, fmt.Errorf("Relace %s: %w", id, e)
 		}
-		out = append(out, ArchiveEntry{id, s.Started, s.Ended, s.SampleCount, s.Demo, s.Stats, s.Targets})
+		out = append(out, ArchiveEntry{Recovered: s.Recovered, AutoSaved: s.AutoSaved, ID: id, Started: s.Started, Ended: s.Ended, Count: s.SampleCount, Demo: s.Demo, Stats: s.Stats, Targets: s.Targets})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Started.After(out[j].Started) })
 	return out, nil
@@ -167,17 +169,18 @@ func removeArchive(dir, id string) error {
 }
 
 type NetworkEvent struct {
-	At     time.Time `json:"at"`
-	Title  string    `json:"title"`
-	Detail string    `json:"detail"`
-	Status string    `json:"status"`
+	TargetID string    `json:"target_id,omitempty"`
+	At       time.Time `json:"at"`
+	Title    string    `json:"title"`
+	Detail   string    `json:"detail"`
+	Status   string    `json:"status"`
 }
 
 // Events derive from retained samples; missing/invalid samples break continuity.
 func networkEvents(s State) []NetworkEvent {
 	out := []NetworkEvent{}
 	add := func(at time.Time, title, detail, status string) {
-		out = append(out, NetworkEvent{at, title, detail, status})
+		out = append(out, NetworkEvent{At: at, Title: title, Detail: detail, Status: status})
 	}
 	if s.Started.IsZero() {
 		return out
@@ -187,6 +190,10 @@ func networkEvents(s State) []NetworkEvent {
 		missing := false
 		high := false
 		var baseline []float64
+		var threshold float64
+		addTarget := func(at time.Time, title, detail, status string) {
+			out = append(out, NetworkEvent{At: at, Title: title, Detail: detail, Status: status, TargetID: t.ID})
+		}
 		for _, r := range s.Samples {
 			p, ok := r.Values[t.ID]
 			if !ok || p.Invalid {
@@ -197,28 +204,30 @@ func networkEvents(s State) []NetworkEvent {
 			at := echoTime(p, r.Time)
 			if !p.OK {
 				if !missing {
-					add(at, "ICMP bez odpovědi", t.Label, "warn")
+					addTarget(at, "ICMP bez odpovědi", t.Label, "warn")
 				}
 				missing = true
 				high = false
 				continue
 			}
 			if missing {
-				add(at, "ICMP odpověď obnovena", t.Label, "ok")
+				addTarget(at, "ICMP odpověď obnovena", t.Label, "ok")
 				missing = false
 			}
 			if len(baseline) < 10 {
 				baseline = append(baseline, p.MS)
+				if len(baseline) == 10 {
+					sort.Float64s(baseline)
+					median := (baseline[4] + baseline[5]) / 2
+					threshold = math.Max(median*3, median+30)
+				}
 				continue
 			}
-			b := append([]float64(nil), baseline...)
-			sort.Float64s(b)
-			threshold := math.Max(b[len(b)/2]*3, b[len(b)/2]+30)
 			if p.MS >= threshold && !high {
-				add(at, "Zvýšená odezva", fmt.Sprintf("%s: %.0f ms (orientační hranice %.0f ms)", t.Label, p.MS, threshold), "warn")
+				addTarget(at, "Zvýšená odezva", fmt.Sprintf("%s: %.0f ms (orientační hranice %.0f ms)", t.Label, p.MS, threshold), "warn")
 			}
 			if p.MS < threshold && high {
-				add(at, "Odezva pod hranicí", t.Label, "ok")
+				addTarget(at, "Odezva pod hranicí", t.Label, "ok")
 			}
 			high = p.MS >= threshold
 		}
@@ -232,7 +241,7 @@ func networkEvents(s State) []NetworkEvent {
 		add(s.Speed.At, "Speedtest", "Výsledek nebo chyba měření", "info")
 	}
 	if !s.Ended.IsZero() {
-		add(s.Ended, "Konec relace", "", "info")
+		add(s.Ended, choose(s.Recovered, "Čas uloženého checkpointu", "Konec relace"), "", "info")
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].At.After(out[j].At) })
 	if len(out) > 200 {
