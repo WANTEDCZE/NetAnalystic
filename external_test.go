@@ -1,10 +1,6 @@
 package main
 
 import (
-	"crypto/sha256"
-	"fmt"
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -22,27 +18,6 @@ func TestOoklaJSON(t *testing.T) {
 	}
 }
 
-func TestEmbeddedOokla(t *testing.T) {
-	p, cleanup, err := extractOokla()
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer cleanup()
-	b, err := os.ReadFile(p)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if fmt.Sprintf("%x", sha256.Sum256(b)) != "c73c4ac2a7cdc48829fe0f9d7ec91ca41c8b434490d4eb3205aad69c7aa3b921" {
-		t.Fatal("embedded binary changed")
-	}
-	if _, err := os.Stat(filepath.Join(filepath.Dir(p), "speedtest.md")); err != nil {
-		t.Fatal(err)
-	}
-	cleanup()
-	if _, err := os.Stat(filepath.Dir(p)); !os.IsNotExist(err) {
-		t.Fatal("temp dir remains", err)
-	}
-}
 func TestOoklaBanner(t *testing.T) {
 	raw := "License acceptance recorded. Continuing.\r\n" + `{"type":"result","ping":{"latency":10},"download":{"bandwidth":1000000},"upload":{"bandwidth":500000}}` + "\r\n"
 	s, err := parseOoklaOutput([]byte(raw))

@@ -80,7 +80,7 @@ func (d *pdfLayout) next() {
 		d.page.Reset()
 	}
 	d.rect(0, 798, 595, 44, "0.06 0.16 0.23")
-	d.text(36, 815, 16, "F2", "1 1 1", "NetAnalystic 2.2.1")
+	d.text(36, 815, 16, "F2", "1 1 1", "NetAnalystic 3.0 Community RC1")
 	d.text(36, 780, 9, "F1", "0.30 0.36 0.42", "DIAGNOSTICKÝ REPORT  |  "+d.stamp)
 	d.y = 755
 }
@@ -164,6 +164,9 @@ func pdfReport(s State) []byte {
 	d := pdfLayout{stamp: timePDF(time.Now())}
 	d.next()
 	d.section("Souhrn měření")
+	if s.Demo {
+		d.line("DEMO: syntetická data, nikoli skutečné měření.")
+	}
 	d.line("Začátek: " + timePDF(s.Started))
 	d.line("Konec:   " + timePDF(s.Ended))
 	d.line("Stav:    " + s.Phase)

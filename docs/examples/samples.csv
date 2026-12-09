@@ -1,240 +1,241 @@
 ﻿time;target;ip;icmp_success;rtt_ms;tcp_443;error;probe_at;call_duration_ms;local_error;tcp_at;tcp_connect_ms;tcp_status;phase
-2026-12-07T14:00:00Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:00Z;0;false;;;;monitor
-2026-12-07T14:00:00Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:00:00Z;0;false;2026-12-07T14:00:00Z;12;connected;monitor
-2026-12-07T14:00:02Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:02Z;0;false;;;;monitor
-2026-12-07T14:00:02Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:00:02Z;0;false;2026-12-07T14:00:02Z;13;connected;monitor
-2026-12-07T14:00:04Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:04Z;0;false;;;;monitor
-2026-12-07T14:00:04Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:00:04Z;0;false;2026-12-07T14:00:04Z;14;connected;monitor
-2026-12-07T14:00:06Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:06Z;0;false;;;;monitor
-2026-12-07T14:00:06Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:00:06Z;0;false;2026-12-07T14:00:06Z;15;connected;monitor
-2026-12-07T14:00:08Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:08Z;0;false;;;;monitor
-2026-12-07T14:00:08Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:00:08Z;0;false;2026-12-07T14:00:08Z;12;connected;monitor
-2026-12-07T14:00:10Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:10Z;0;false;;;;monitor
-2026-12-07T14:00:10Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:00:10Z;0;false;2026-12-07T14:00:10Z;13;connected;monitor
-2026-12-07T14:00:12Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:12Z;0;false;;;;monitor
-2026-12-07T14:00:12Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:00:12Z;0;false;2026-12-07T14:00:12Z;14;connected;monitor
-2026-12-07T14:00:14Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:14Z;0;false;;;;monitor
-2026-12-07T14:00:14Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:00:14Z;0;false;2026-12-07T14:00:14Z;15;connected;monitor
-2026-12-07T14:00:16Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:16Z;0;false;;;;monitor
-2026-12-07T14:00:16Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:00:16Z;0;false;2026-12-07T14:00:16Z;12;connected;monitor
-2026-12-07T14:00:18Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:18Z;0;false;;;;monitor
-2026-12-07T14:00:18Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:00:18Z;0;false;2026-12-07T14:00:18Z;13;connected;monitor
-2026-12-07T14:00:20Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:20Z;0;false;;;;monitor
-2026-12-07T14:00:20Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:00:20Z;0;false;2026-12-07T14:00:20Z;14;connected;monitor
-2026-12-07T14:00:22Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:22Z;0;false;;;;monitor
-2026-12-07T14:00:22Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:00:22Z;0;false;2026-12-07T14:00:22Z;15;connected;monitor
-2026-12-07T14:00:24Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:24Z;0;false;;;;monitor
-2026-12-07T14:00:24Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:00:24Z;0;false;2026-12-07T14:00:24Z;12;connected;monitor
-2026-12-07T14:00:26Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:26Z;0;false;;;;monitor
-2026-12-07T14:00:26Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:00:26Z;0;false;2026-12-07T14:00:26Z;13;connected;monitor
-2026-12-07T14:00:28Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:28Z;0;false;;;;monitor
-2026-12-07T14:00:28Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:00:28Z;0;false;2026-12-07T14:00:28Z;14;connected;monitor
-2026-12-07T14:00:30Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:30Z;0;false;;;;monitor
-2026-12-07T14:00:30Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:00:30Z;0;false;2026-12-07T14:00:30Z;15;connected;monitor
-2026-12-07T14:00:32Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:32Z;0;false;;;;monitor
-2026-12-07T14:00:32Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:00:32Z;0;false;2026-12-07T14:00:32Z;12;connected;monitor
-2026-12-07T14:00:34Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:34Z;0;false;;;;monitor
-2026-12-07T14:00:34Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:00:34Z;0;false;2026-12-07T14:00:34Z;13;connected;monitor
-2026-12-07T14:00:36Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:36Z;0;false;;;;monitor
-2026-12-07T14:00:36Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:00:36Z;0;false;2026-12-07T14:00:36Z;14;connected;monitor
-2026-12-07T14:00:38Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:38Z;0;false;;;;monitor
-2026-12-07T14:00:38Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:00:38Z;0;false;2026-12-07T14:00:38Z;15;connected;monitor
-2026-12-07T14:00:40Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:40Z;0;false;;;;monitor
-2026-12-07T14:00:40Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:00:40Z;0;false;2026-12-07T14:00:40Z;12;connected;monitor
-2026-12-07T14:00:42Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:42Z;0;false;;;;monitor
-2026-12-07T14:00:42Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:00:42Z;0;false;2026-12-07T14:00:42Z;13;connected;monitor
-2026-12-07T14:00:44Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:44Z;0;false;;;;monitor
-2026-12-07T14:00:44Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:00:44Z;0;false;2026-12-07T14:00:44Z;14;connected;monitor
-2026-12-07T14:00:46Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:46Z;0;false;;;;monitor
-2026-12-07T14:00:46Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:00:46Z;0;false;2026-12-07T14:00:46Z;15;connected;monitor
-2026-12-07T14:00:48Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:48Z;0;false;;;;monitor
-2026-12-07T14:00:48Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:00:48Z;0;false;2026-12-07T14:00:48Z;12;connected;monitor
-2026-12-07T14:00:50Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:50Z;0;false;;;;monitor
-2026-12-07T14:00:50Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:00:50Z;0;false;2026-12-07T14:00:50Z;13;connected;monitor
-2026-12-07T14:00:52Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:52Z;0;false;;;;monitor
-2026-12-07T14:00:52Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:00:52Z;0;false;2026-12-07T14:00:52Z;14;connected;monitor
-2026-12-07T14:00:54Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:54Z;0;false;;;;monitor
-2026-12-07T14:00:54Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:00:54Z;0;false;2026-12-07T14:00:54Z;15;connected;monitor
-2026-12-07T14:00:56Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:56Z;0;false;;;;monitor
-2026-12-07T14:00:56Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:00:56Z;0;false;2026-12-07T14:00:56Z;12;connected;monitor
-2026-12-07T14:00:58Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:00:58Z;0;false;;;;monitor
-2026-12-07T14:00:58Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:00:58Z;0;false;2026-12-07T14:00:58Z;13;connected;monitor
-2026-12-07T14:01:00Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:00Z;0;false;;;;monitor
-2026-12-07T14:01:00Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:01:00Z;0;false;2026-12-07T14:01:00Z;14;connected;monitor
-2026-12-07T14:01:02Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:02Z;0;false;;;;monitor
-2026-12-07T14:01:02Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:01:02Z;0;false;2026-12-07T14:01:02Z;15;connected;monitor
-2026-12-07T14:01:04Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:04Z;0;false;;;;monitor
-2026-12-07T14:01:04Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:01:04Z;0;false;2026-12-07T14:01:04Z;12;connected;monitor
-2026-12-07T14:01:06Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:06Z;0;false;;;;monitor
-2026-12-07T14:01:06Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:01:06Z;0;false;2026-12-07T14:01:06Z;13;connected;monitor
-2026-12-07T14:01:08Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:08Z;0;false;;;;monitor
-2026-12-07T14:01:08Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:01:08Z;0;false;2026-12-07T14:01:08Z;14;connected;monitor
-2026-12-07T14:01:10Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:10Z;0;false;;;;monitor
-2026-12-07T14:01:10Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:01:10Z;0;false;2026-12-07T14:01:10Z;15;connected;monitor
-2026-12-07T14:01:12Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:12Z;0;false;;;;monitor
-2026-12-07T14:01:12Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:01:12Z;0;false;2026-12-07T14:01:12Z;12;connected;monitor
-2026-12-07T14:01:14Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:14Z;0;false;;;;monitor
-2026-12-07T14:01:14Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:01:14Z;0;false;2026-12-07T14:01:14Z;13;connected;monitor
-2026-12-07T14:01:16Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:16Z;0;false;;;;monitor
-2026-12-07T14:01:16Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:01:16Z;0;false;2026-12-07T14:01:16Z;14;connected;monitor
-2026-12-07T14:01:18Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:18Z;0;false;;;;monitor
-2026-12-07T14:01:18Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:01:18Z;0;false;2026-12-07T14:01:18Z;15;connected;monitor
-2026-12-07T14:01:20Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:20Z;0;false;;;;monitor
-2026-12-07T14:01:20Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:01:20Z;0;false;2026-12-07T14:01:20Z;12;connected;monitor
-2026-12-07T14:01:22Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:22Z;0;false;;;;monitor
-2026-12-07T14:01:22Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:01:22Z;0;false;2026-12-07T14:01:22Z;13;connected;monitor
-2026-12-07T14:01:24Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:24Z;0;false;;;;monitor
-2026-12-07T14:01:24Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:01:24Z;0;false;2026-12-07T14:01:24Z;14;connected;monitor
-2026-12-07T14:01:26Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:26Z;0;false;;;;monitor
-2026-12-07T14:01:26Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:01:26Z;0;false;2026-12-07T14:01:26Z;15;connected;monitor
-2026-12-07T14:01:28Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:28Z;0;false;;;;monitor
-2026-12-07T14:01:28Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:01:28Z;0;false;2026-12-07T14:01:28Z;12;connected;monitor
-2026-12-07T14:01:30Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:30Z;0;false;;;;monitor
-2026-12-07T14:01:30Z;Cloudflare DNS IPv4;1.1.1.1;true;71;;;2026-12-07T14:01:30Z;0;false;2026-12-07T14:01:30Z;13;connected;monitor
-2026-12-07T14:01:32Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:32Z;0;false;;;;monitor
-2026-12-07T14:01:32Z;Cloudflare DNS IPv4;1.1.1.1;true;72;;;2026-12-07T14:01:32Z;0;false;2026-12-07T14:01:32Z;14;connected;monitor
-2026-12-07T14:01:34Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:34Z;0;false;;;;monitor
-2026-12-07T14:01:34Z;Cloudflare DNS IPv4;1.1.1.1;true;73;;;2026-12-07T14:01:34Z;0;false;2026-12-07T14:01:34Z;15;connected;monitor
-2026-12-07T14:01:36Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:36Z;0;false;;;;monitor
-2026-12-07T14:01:36Z;Cloudflare DNS IPv4;1.1.1.1;true;68;;;2026-12-07T14:01:36Z;0;false;2026-12-07T14:01:36Z;12;connected;monitor
-2026-12-07T14:01:38Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:38Z;0;false;;;;monitor
-2026-12-07T14:01:38Z;Cloudflare DNS IPv4;1.1.1.1;true;69;;;2026-12-07T14:01:38Z;0;false;2026-12-07T14:01:38Z;13;connected;monitor
-2026-12-07T14:01:40Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:40Z;0;false;;;;monitor
-2026-12-07T14:01:40Z;Cloudflare DNS IPv4;1.1.1.1;true;70;;;2026-12-07T14:01:40Z;0;false;2026-12-07T14:01:40Z;14;connected;monitor
-2026-12-07T14:01:42Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:42Z;0;false;;;;monitor
-2026-12-07T14:01:42Z;Cloudflare DNS IPv4;1.1.1.1;true;71;;;2026-12-07T14:01:42Z;0;false;2026-12-07T14:01:42Z;15;connected;monitor
-2026-12-07T14:01:44Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:44Z;0;false;;;;monitor
-2026-12-07T14:01:44Z;Cloudflare DNS IPv4;1.1.1.1;true;72;;;2026-12-07T14:01:44Z;0;false;2026-12-07T14:01:44Z;12;connected;monitor
-2026-12-07T14:01:46Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:46Z;0;false;;;;monitor
-2026-12-07T14:01:46Z;Cloudflare DNS IPv4;1.1.1.1;false;;;timeout;2026-12-07T14:01:46Z;0;false;2026-12-07T14:01:46Z;1800;timeout;monitor
-2026-12-07T14:01:48Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:48Z;0;false;;;;monitor
-2026-12-07T14:01:48Z;Cloudflare DNS IPv4;1.1.1.1;false;;;timeout;2026-12-07T14:01:48Z;0;false;2026-12-07T14:01:48Z;1800;timeout;monitor
-2026-12-07T14:01:50Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:50Z;0;false;;;;monitor
-2026-12-07T14:01:50Z;Cloudflare DNS IPv4;1.1.1.1;true;69;;;2026-12-07T14:01:50Z;0;false;2026-12-07T14:01:50Z;15;connected;monitor
-2026-12-07T14:01:52Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:52Z;0;false;;;;monitor
-2026-12-07T14:01:52Z;Cloudflare DNS IPv4;1.1.1.1;true;70;;;2026-12-07T14:01:52Z;0;false;2026-12-07T14:01:52Z;12;connected;monitor
-2026-12-07T14:01:54Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:54Z;0;false;;;;monitor
-2026-12-07T14:01:54Z;Cloudflare DNS IPv4;1.1.1.1;true;71;;;2026-12-07T14:01:54Z;0;false;2026-12-07T14:01:54Z;13;connected;monitor
-2026-12-07T14:01:56Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:56Z;0;false;;;;monitor
-2026-12-07T14:01:56Z;Cloudflare DNS IPv4;1.1.1.1;true;72;;;2026-12-07T14:01:56Z;0;false;2026-12-07T14:01:56Z;14;connected;monitor
-2026-12-07T14:01:58Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:01:58Z;0;false;;;;monitor
-2026-12-07T14:01:58Z;Cloudflare DNS IPv4;1.1.1.1;true;73;;;2026-12-07T14:01:58Z;0;false;2026-12-07T14:01:58Z;15;connected;monitor
-2026-12-07T14:02:00Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:00Z;0;false;;;;monitor
-2026-12-07T14:02:00Z;Cloudflare DNS IPv4;1.1.1.1;true;68;;;2026-12-07T14:02:00Z;0;false;2026-12-07T14:02:00Z;12;connected;monitor
-2026-12-07T14:02:02Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:02Z;0;false;;;;monitor
-2026-12-07T14:02:02Z;Cloudflare DNS IPv4;1.1.1.1;true;69;;;2026-12-07T14:02:02Z;0;false;2026-12-07T14:02:02Z;13;connected;monitor
-2026-12-07T14:02:04Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:04Z;0;false;;;;monitor
-2026-12-07T14:02:04Z;Cloudflare DNS IPv4;1.1.1.1;true;70;;;2026-12-07T14:02:04Z;0;false;2026-12-07T14:02:04Z;14;connected;monitor
-2026-12-07T14:02:06Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:06Z;0;false;;;;monitor
-2026-12-07T14:02:06Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:02:06Z;0;false;2026-12-07T14:02:06Z;15;connected;monitor
-2026-12-07T14:02:08Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:08Z;0;false;;;;monitor
-2026-12-07T14:02:08Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:02:08Z;0;false;2026-12-07T14:02:08Z;12;connected;monitor
-2026-12-07T14:02:10Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:10Z;0;false;;;;monitor
-2026-12-07T14:02:10Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:02:10Z;0;false;2026-12-07T14:02:10Z;13;connected;monitor
-2026-12-07T14:02:12Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:12Z;0;false;;;;monitor
-2026-12-07T14:02:12Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:02:12Z;0;false;2026-12-07T14:02:12Z;14;connected;monitor
-2026-12-07T14:02:14Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:14Z;0;false;;;;monitor
-2026-12-07T14:02:14Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:02:14Z;0;false;2026-12-07T14:02:14Z;15;connected;monitor
-2026-12-07T14:02:16Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:16Z;0;false;;;;monitor
-2026-12-07T14:02:16Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:02:16Z;0;false;2026-12-07T14:02:16Z;12;connected;monitor
-2026-12-07T14:02:18Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:18Z;0;false;;;;monitor
-2026-12-07T14:02:18Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:02:18Z;0;false;2026-12-07T14:02:18Z;13;connected;monitor
-2026-12-07T14:02:20Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:20Z;0;false;;;;monitor
-2026-12-07T14:02:22Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:22Z;0;false;;;;monitor
-2026-12-07T14:02:22Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:02:22Z;0;false;2026-12-07T14:02:22Z;15;connected;monitor
-2026-12-07T14:02:24Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:24Z;0;false;;;;monitor
-2026-12-07T14:02:24Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:02:24Z;0;false;2026-12-07T14:02:24Z;12;connected;monitor
-2026-12-07T14:02:26Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:26Z;0;false;;;;monitor
-2026-12-07T14:02:26Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:02:26Z;0;false;2026-12-07T14:02:26Z;13;connected;monitor
-2026-12-07T14:02:28Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:28Z;0;false;;;;monitor
-2026-12-07T14:02:28Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:02:28Z;0;false;2026-12-07T14:02:28Z;14;connected;monitor
-2026-12-07T14:02:30Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:30Z;0;false;;;;monitor
-2026-12-07T14:02:30Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:02:30Z;0;false;2026-12-07T14:02:30Z;15;connected;monitor
-2026-12-07T14:02:32Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:32Z;0;false;;;;monitor
-2026-12-07T14:02:32Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:02:32Z;0;false;2026-12-07T14:02:32Z;12;connected;monitor
-2026-12-07T14:02:34Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:34Z;0;false;;;;monitor
-2026-12-07T14:02:34Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:02:34Z;0;false;2026-12-07T14:02:34Z;13;connected;monitor
-2026-12-07T14:02:36Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:36Z;0;false;;;;monitor
-2026-12-07T14:02:36Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:02:36Z;0;false;2026-12-07T14:02:36Z;14;connected;monitor
-2026-12-07T14:02:38Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:38Z;0;false;;;;monitor
-2026-12-07T14:02:38Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:02:38Z;0;false;2026-12-07T14:02:38Z;15;connected;monitor
-2026-12-07T14:02:40Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:40Z;0;false;;;;monitor
-2026-12-07T14:02:40Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:02:40Z;0;false;2026-12-07T14:02:40Z;12;connected;monitor
-2026-12-07T14:02:42Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:42Z;0;false;;;;monitor
-2026-12-07T14:02:42Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:02:42Z;0;false;2026-12-07T14:02:42Z;13;connected;monitor
-2026-12-07T14:02:44Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:44Z;0;false;;;;monitor
-2026-12-07T14:02:44Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:02:44Z;0;false;2026-12-07T14:02:44Z;14;connected;monitor
-2026-12-07T14:02:46Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:46Z;0;false;;;;monitor
-2026-12-07T14:02:46Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:02:46Z;0;false;2026-12-07T14:02:46Z;15;connected;monitor
-2026-12-07T14:02:48Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:48Z;0;false;;;;monitor
-2026-12-07T14:02:48Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:02:48Z;0;false;2026-12-07T14:02:48Z;12;connected;monitor
-2026-12-07T14:02:50Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:50Z;0;false;;;;monitor
-2026-12-07T14:02:50Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:02:50Z;0;false;2026-12-07T14:02:50Z;13;connected;monitor
-2026-12-07T14:02:52Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:52Z;0;false;;;;monitor
-2026-12-07T14:02:52Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:02:52Z;0;false;2026-12-07T14:02:52Z;14;connected;monitor
-2026-12-07T14:02:54Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:54Z;0;false;;;;monitor
-2026-12-07T14:02:54Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:02:54Z;0;false;2026-12-07T14:02:54Z;15;connected;monitor
-2026-12-07T14:02:56Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:56Z;0;false;;;;monitor
-2026-12-07T14:02:56Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:02:56Z;0;false;2026-12-07T14:02:56Z;12;connected;monitor
-2026-12-07T14:02:58Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:02:58Z;0;false;;;;monitor
-2026-12-07T14:02:58Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:02:58Z;0;false;2026-12-07T14:02:58Z;13;connected;monitor
-2026-12-07T14:03:00Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:00Z;0;false;;;;monitor
-2026-12-07T14:03:00Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:03:00Z;0;false;2026-12-07T14:03:00Z;14;connected;monitor
-2026-12-07T14:03:02Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:02Z;0;false;;;;monitor
-2026-12-07T14:03:02Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:03:02Z;0;false;2026-12-07T14:03:02Z;15;connected;monitor
-2026-12-07T14:03:04Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:04Z;0;false;;;;monitor
-2026-12-07T14:03:04Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:03:04Z;0;false;2026-12-07T14:03:04Z;12;connected;monitor
-2026-12-07T14:03:06Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:06Z;0;false;;;;monitor
-2026-12-07T14:03:06Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:03:06Z;0;false;2026-12-07T14:03:06Z;13;connected;monitor
-2026-12-07T14:03:08Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:08Z;0;false;;;;monitor
-2026-12-07T14:03:08Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:03:08Z;0;false;2026-12-07T14:03:08Z;14;connected;monitor
-2026-12-07T14:03:10Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:10Z;0;false;;;;monitor
-2026-12-07T14:03:10Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:03:10Z;0;false;2026-12-07T14:03:10Z;15;connected;monitor
-2026-12-07T14:03:12Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:12Z;0;false;;;;monitor
-2026-12-07T14:03:12Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:03:12Z;0;false;2026-12-07T14:03:12Z;12;connected;monitor
-2026-12-07T14:03:14Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:14Z;0;false;;;;monitor
-2026-12-07T14:03:14Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:03:14Z;0;false;2026-12-07T14:03:14Z;13;connected;monitor
-2026-12-07T14:03:16Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:16Z;0;false;;;;monitor
-2026-12-07T14:03:16Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:03:16Z;0;false;2026-12-07T14:03:16Z;14;connected;monitor
-2026-12-07T14:03:18Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:18Z;0;false;;;;monitor
-2026-12-07T14:03:18Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:03:18Z;0;false;2026-12-07T14:03:18Z;15;connected;monitor
-2026-12-07T14:03:20Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:20Z;0;false;;;;monitor
-2026-12-07T14:03:20Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:03:20Z;0;false;2026-12-07T14:03:20Z;12;connected;monitor
-2026-12-07T14:03:22Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:22Z;0;false;;;;monitor
-2026-12-07T14:03:22Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:03:22Z;0;false;2026-12-07T14:03:22Z;13;connected;monitor
-2026-12-07T14:03:24Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:24Z;0;false;;;;monitor
-2026-12-07T14:03:24Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:03:24Z;0;false;2026-12-07T14:03:24Z;14;connected;monitor
-2026-12-07T14:03:26Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:26Z;0;false;;;;monitor
-2026-12-07T14:03:26Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:03:26Z;0;false;2026-12-07T14:03:26Z;15;connected;monitor
-2026-12-07T14:03:28Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:28Z;0;false;;;;monitor
-2026-12-07T14:03:28Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:03:28Z;0;false;2026-12-07T14:03:28Z;12;connected;monitor
-2026-12-07T14:03:30Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:30Z;0;false;;;;monitor
-2026-12-07T14:03:30Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:03:30Z;0;false;2026-12-07T14:03:30Z;13;connected;monitor
-2026-12-07T14:03:32Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:32Z;0;false;;;;monitor
-2026-12-07T14:03:32Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:03:32Z;0;false;2026-12-07T14:03:32Z;14;connected;monitor
-2026-12-07T14:03:34Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:34Z;0;false;;;;monitor
-2026-12-07T14:03:34Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:03:34Z;0;false;2026-12-07T14:03:34Z;15;connected;monitor
-2026-12-07T14:03:36Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:36Z;0;false;;;;monitor
-2026-12-07T14:03:36Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:03:36Z;0;false;2026-12-07T14:03:36Z;12;connected;monitor
-2026-12-07T14:03:38Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:38Z;0;false;;;;monitor
-2026-12-07T14:03:38Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:03:38Z;0;false;2026-12-07T14:03:38Z;13;connected;monitor
-2026-12-07T14:03:40Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:40Z;0;false;;;;monitor
-2026-12-07T14:03:40Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:03:40Z;0;false;2026-12-07T14:03:40Z;14;connected;monitor
-2026-12-07T14:03:42Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:42Z;0;false;;;;monitor
-2026-12-07T14:03:42Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:03:42Z;0;false;2026-12-07T14:03:42Z;15;connected;monitor
-2026-12-07T14:03:44Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:44Z;0;false;;;;monitor
-2026-12-07T14:03:44Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:03:44Z;0;false;2026-12-07T14:03:44Z;12;connected;monitor
-2026-12-07T14:03:46Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:46Z;0;false;;;;monitor
-2026-12-07T14:03:46Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:03:46Z;0;false;2026-12-07T14:03:46Z;13;connected;monitor
-2026-12-07T14:03:48Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:48Z;0;false;;;;monitor
-2026-12-07T14:03:48Z;Cloudflare DNS IPv4;1.1.1.1;true;8;;;2026-12-07T14:03:48Z;0;false;2026-12-07T14:03:48Z;14;connected;monitor
-2026-12-07T14:03:50Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:50Z;0;false;;;;monitor
-2026-12-07T14:03:50Z;Cloudflare DNS IPv4;1.1.1.1;true;9;;;2026-12-07T14:03:50Z;0;false;2026-12-07T14:03:50Z;15;connected;monitor
-2026-12-07T14:03:52Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:52Z;0;false;;;;monitor
-2026-12-07T14:03:52Z;Cloudflare DNS IPv4;1.1.1.1;true;10;;;2026-12-07T14:03:52Z;0;false;2026-12-07T14:03:52Z;12;connected;monitor
-2026-12-07T14:03:54Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:54Z;0;false;;;;monitor
-2026-12-07T14:03:54Z;Cloudflare DNS IPv4;1.1.1.1;true;11;;;2026-12-07T14:03:54Z;0;false;2026-12-07T14:03:54Z;13;connected;monitor
-2026-12-07T14:03:56Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:56Z;0;false;;;;monitor
-2026-12-07T14:03:56Z;Cloudflare DNS IPv4;1.1.1.1;true;12;;;2026-12-07T14:03:56Z;0;false;2026-12-07T14:03:56Z;14;connected;monitor
-2026-12-07T14:03:58Z;Místní brána;192.168.1.1;true;1;;;2026-12-07T14:03:58Z;0;false;;;;monitor
-2026-12-07T14:03:58Z;Cloudflare DNS IPv4;1.1.1.1;true;13;;;2026-12-07T14:03:58Z;0;false;2026-12-07T14:03:58Z;15;connected;monitor
+2026-01-01T12:00:00Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:00Z;0;false;;;;
+2026-01-01T12:00:00Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:00Z;0;false;;;;
+2026-01-01T12:00:01Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:01Z;0;false;;;;
+2026-01-01T12:00:01Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:01Z;0;false;;;;
+2026-01-01T12:00:02Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:02Z;0;false;;;;
+2026-01-01T12:00:02Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:02Z;0;false;;;;
+2026-01-01T12:00:03Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:03Z;0;false;;;;
+2026-01-01T12:00:03Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:03Z;0;false;;;;
+2026-01-01T12:00:04Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:04Z;0;false;;;;
+2026-01-01T12:00:04Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:04Z;0;false;;;;
+2026-01-01T12:00:05Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:05Z;0;false;;;;
+2026-01-01T12:00:05Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:05Z;0;false;;;;
+2026-01-01T12:00:06Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:06Z;0;false;;;;
+2026-01-01T12:00:06Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:06Z;0;false;;;;
+2026-01-01T12:00:07Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:07Z;0;false;;;;
+2026-01-01T12:00:07Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:07Z;0;false;;;;
+2026-01-01T12:00:08Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:08Z;0;false;;;;
+2026-01-01T12:00:08Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:08Z;0;false;;;;
+2026-01-01T12:00:09Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:09Z;0;false;;;;
+2026-01-01T12:00:09Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:09Z;0;false;;;;
+2026-01-01T12:00:10Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:10Z;0;false;;;;
+2026-01-01T12:00:10Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:10Z;0;false;;;;
+2026-01-01T12:00:11Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:11Z;0;false;;;;
+2026-01-01T12:00:11Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:11Z;0;false;;;;
+2026-01-01T12:00:12Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:12Z;0;false;;;;
+2026-01-01T12:00:12Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:12Z;0;false;;;;
+2026-01-01T12:00:13Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:13Z;0;false;;;;
+2026-01-01T12:00:13Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:13Z;0;false;;;;
+2026-01-01T12:00:14Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:14Z;0;false;;;;
+2026-01-01T12:00:14Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:14Z;0;false;;;;
+2026-01-01T12:00:15Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:15Z;0;false;;;;
+2026-01-01T12:00:15Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:15Z;0;false;;;;
+2026-01-01T12:00:16Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:16Z;0;false;;;;
+2026-01-01T12:00:16Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:16Z;0;false;;;;
+2026-01-01T12:00:17Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:17Z;0;false;;;;
+2026-01-01T12:00:17Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:17Z;0;false;;;;
+2026-01-01T12:00:18Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:18Z;0;false;;;;
+2026-01-01T12:00:18Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:18Z;0;false;;;;
+2026-01-01T12:00:19Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:19Z;0;false;;;;
+2026-01-01T12:00:19Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:19Z;0;false;;;;
+2026-01-01T12:00:20Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:20Z;0;false;;;;
+2026-01-01T12:00:20Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:20Z;0;false;;;;
+2026-01-01T12:00:21Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:21Z;0;false;;;;
+2026-01-01T12:00:21Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:21Z;0;false;;;;
+2026-01-01T12:00:22Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:22Z;0;false;;;;
+2026-01-01T12:00:22Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:22Z;0;false;;;;
+2026-01-01T12:00:23Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:23Z;0;false;;;;
+2026-01-01T12:00:23Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:23Z;0;false;;;;
+2026-01-01T12:00:24Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:24Z;0;false;;;;
+2026-01-01T12:00:24Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:24Z;0;false;;;;
+2026-01-01T12:00:25Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:25Z;0;false;;;;
+2026-01-01T12:00:25Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:25Z;0;false;;;;
+2026-01-01T12:00:26Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:26Z;0;false;;;;
+2026-01-01T12:00:26Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:26Z;0;false;;;;
+2026-01-01T12:00:27Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:27Z;0;false;;;;
+2026-01-01T12:00:27Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:27Z;0;false;;;;
+2026-01-01T12:00:28Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:28Z;0;false;;;;
+2026-01-01T12:00:28Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:28Z;0;false;;;;
+2026-01-01T12:00:29Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:29Z;0;false;;;;
+2026-01-01T12:00:29Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:29Z;0;false;;;;
+2026-01-01T12:00:30Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:30Z;0;false;;;;
+2026-01-01T12:00:30Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:30Z;0;false;;;;
+2026-01-01T12:00:31Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:31Z;0;false;;;;
+2026-01-01T12:00:31Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:31Z;0;false;;;;
+2026-01-01T12:00:32Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:32Z;0;false;;;;
+2026-01-01T12:00:32Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:32Z;0;false;;;;
+2026-01-01T12:00:33Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:33Z;0;false;;;;
+2026-01-01T12:00:33Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:33Z;0;false;;;;
+2026-01-01T12:00:34Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:34Z;0;false;;;;
+2026-01-01T12:00:34Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:34Z;0;false;;;;
+2026-01-01T12:00:35Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:35Z;0;false;;;;
+2026-01-01T12:00:35Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:35Z;0;false;;;;
+2026-01-01T12:00:36Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:36Z;0;false;;;;
+2026-01-01T12:00:36Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:36Z;0;false;;;;
+2026-01-01T12:00:37Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:37Z;0;false;;;;
+2026-01-01T12:00:37Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:37Z;0;false;;;;
+2026-01-01T12:00:38Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:38Z;0;false;;;;
+2026-01-01T12:00:38Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:38Z;0;false;;;;
+2026-01-01T12:00:39Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:39Z;0;false;;;;
+2026-01-01T12:00:39Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:39Z;0;false;;;;
+2026-01-01T12:00:40Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:40Z;0;false;;;;
+2026-01-01T12:00:40Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:00:40Z;0;false;;;;
+2026-01-01T12:00:41Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:41Z;0;false;;;;
+2026-01-01T12:00:41Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:00:41Z;0;false;;;;
+2026-01-01T12:00:42Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:42Z;0;false;;;;
+2026-01-01T12:00:42Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:00:42Z;0;false;;;;
+2026-01-01T12:00:43Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:43Z;0;false;;;;
+2026-01-01T12:00:43Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:00:43Z;0;false;;;;
+2026-01-01T12:00:44Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:44Z;0;false;;;;
+2026-01-01T12:00:44Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:00:44Z;0;false;;;;
+2026-01-01T12:00:45Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:45Z;0;false;;;;
+2026-01-01T12:00:45Z;Ukázkový veřejný cíl;198.51.100.10;true;68;;;2026-01-01T12:00:45Z;0;false;;;;
+2026-01-01T12:00:46Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:46Z;0;false;;;;
+2026-01-01T12:00:46Z;Ukázkový veřejný cíl;198.51.100.10;true;69;;;2026-01-01T12:00:46Z;0;false;;;;
+2026-01-01T12:00:47Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:47Z;0;false;;;;
+2026-01-01T12:00:47Z;Ukázkový veřejný cíl;198.51.100.10;true;70;;;2026-01-01T12:00:47Z;0;false;;;;
+2026-01-01T12:00:48Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:48Z;0;false;;;;
+2026-01-01T12:00:48Z;Ukázkový veřejný cíl;198.51.100.10;true;71;;;2026-01-01T12:00:48Z;0;false;;;;
+2026-01-01T12:00:49Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:49Z;0;false;;;;
+2026-01-01T12:00:49Z;Ukázkový veřejný cíl;198.51.100.10;true;72;;;2026-01-01T12:00:49Z;0;false;;;;
+2026-01-01T12:00:50Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:50Z;0;false;;;;
+2026-01-01T12:00:50Z;Ukázkový veřejný cíl;198.51.100.10;false;;;;2026-01-01T12:00:50Z;0;false;;;;
+2026-01-01T12:00:51Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:51Z;0;false;;;;
+2026-01-01T12:00:51Z;Ukázkový veřejný cíl;198.51.100.10;false;;;;2026-01-01T12:00:51Z;0;false;;;;
+2026-01-01T12:00:52Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:52Z;0;false;;;;
+2026-01-01T12:00:52Z;Ukázkový veřejný cíl;198.51.100.10;true;70;;;2026-01-01T12:00:52Z;0;false;;;;
+2026-01-01T12:00:53Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:53Z;0;false;;;;
+2026-01-01T12:00:53Z;Ukázkový veřejný cíl;198.51.100.10;true;71;;;2026-01-01T12:00:53Z;0;false;;;;
+2026-01-01T12:00:54Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:54Z;0;false;;;;
+2026-01-01T12:00:54Z;Ukázkový veřejný cíl;198.51.100.10;true;72;;;2026-01-01T12:00:54Z;0;false;;;;
+2026-01-01T12:00:55Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:55Z;0;false;;;;
+2026-01-01T12:00:55Z;Ukázkový veřejný cíl;198.51.100.10;true;68;;;2026-01-01T12:00:55Z;0;false;;;;
+2026-01-01T12:00:56Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:56Z;0;false;;;;
+2026-01-01T12:00:56Z;Ukázkový veřejný cíl;198.51.100.10;true;69;;;2026-01-01T12:00:56Z;0;false;;;;
+2026-01-01T12:00:57Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:57Z;0;false;;;;
+2026-01-01T12:00:57Z;Ukázkový veřejný cíl;198.51.100.10;true;70;;;2026-01-01T12:00:57Z;0;false;;;;
+2026-01-01T12:00:58Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:58Z;0;false;;;;
+2026-01-01T12:00:58Z;Ukázkový veřejný cíl;198.51.100.10;true;71;;;2026-01-01T12:00:58Z;0;false;;;;
+2026-01-01T12:00:59Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:00:59Z;0;false;;;;
+2026-01-01T12:00:59Z;Ukázkový veřejný cíl;198.51.100.10;true;72;;;2026-01-01T12:00:59Z;0;false;;;;
+2026-01-01T12:01:00Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:00Z;0;false;;;;
+2026-01-01T12:01:00Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:00Z;0;false;;;;
+2026-01-01T12:01:01Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:01Z;0;false;;;;
+2026-01-01T12:01:01Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:01Z;0;false;;;;
+2026-01-01T12:01:02Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:02Z;0;false;;;;
+2026-01-01T12:01:02Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:02Z;0;false;;;;
+2026-01-01T12:01:03Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:03Z;0;false;;;;
+2026-01-01T12:01:03Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:03Z;0;false;;;;
+2026-01-01T12:01:04Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:04Z;0;false;;;;
+2026-01-01T12:01:04Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:04Z;0;false;;;;
+2026-01-01T12:01:05Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:05Z;0;false;;;;
+2026-01-01T12:01:05Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:05Z;0;false;;;;
+2026-01-01T12:01:06Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:06Z;0;false;;;;
+2026-01-01T12:01:06Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:06Z;0;false;;;;
+2026-01-01T12:01:07Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:07Z;0;false;;;;
+2026-01-01T12:01:07Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:07Z;0;false;;;;
+2026-01-01T12:01:08Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:08Z;0;false;;;;
+2026-01-01T12:01:08Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:08Z;0;false;;;;
+2026-01-01T12:01:09Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:09Z;0;false;;;;
+2026-01-01T12:01:09Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:09Z;0;false;;;;
+2026-01-01T12:01:10Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:10Z;0;false;;;;
+2026-01-01T12:01:10Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:10Z;0;false;;;;
+2026-01-01T12:01:11Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:11Z;0;false;;;;
+2026-01-01T12:01:11Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:11Z;0;false;;;;
+2026-01-01T12:01:12Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:12Z;0;false;;;;
+2026-01-01T12:01:12Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:12Z;0;false;;;;
+2026-01-01T12:01:13Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:13Z;0;false;;;;
+2026-01-01T12:01:13Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:13Z;0;false;;;;
+2026-01-01T12:01:14Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:14Z;0;false;;;;
+2026-01-01T12:01:14Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:14Z;0;false;;;;
+2026-01-01T12:01:15Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:15Z;0;false;;;;
+2026-01-01T12:01:15Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:15Z;0;false;;;;
+2026-01-01T12:01:16Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:16Z;0;false;;;;
+2026-01-01T12:01:16Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:16Z;0;false;;;;
+2026-01-01T12:01:17Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:17Z;0;false;;;;
+2026-01-01T12:01:17Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:17Z;0;false;;;;
+2026-01-01T12:01:18Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:18Z;0;false;;;;
+2026-01-01T12:01:18Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:18Z;0;false;;;;
+2026-01-01T12:01:19Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:19Z;0;false;;;;
+2026-01-01T12:01:19Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:19Z;0;false;;;;
+2026-01-01T12:01:20Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:20Z;0;false;;;;
+2026-01-01T12:01:20Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:20Z;0;false;;;;
+2026-01-01T12:01:21Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:21Z;0;false;;;;
+2026-01-01T12:01:21Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:21Z;0;false;;;;
+2026-01-01T12:01:22Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:22Z;0;false;;;;
+2026-01-01T12:01:22Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:22Z;0;false;;;;
+2026-01-01T12:01:23Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:23Z;0;false;;;;
+2026-01-01T12:01:23Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:23Z;0;false;;;;
+2026-01-01T12:01:24Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:24Z;0;false;;;;
+2026-01-01T12:01:24Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:24Z;0;false;;;;
+2026-01-01T12:01:25Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:25Z;0;false;;;;
+2026-01-01T12:01:25Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:25Z;0;false;;;;
+2026-01-01T12:01:26Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:26Z;0;false;;;;
+2026-01-01T12:01:26Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:26Z;0;false;;;;
+2026-01-01T12:01:27Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:27Z;0;false;;;;
+2026-01-01T12:01:27Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:27Z;0;false;;;;
+2026-01-01T12:01:28Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:28Z;0;false;;;;
+2026-01-01T12:01:28Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:28Z;0;false;;;;
+2026-01-01T12:01:29Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:29Z;0;false;;;;
+2026-01-01T12:01:29Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:29Z;0;false;;;;
+2026-01-01T12:01:30Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:30Z;0;false;;;;
+2026-01-01T12:01:30Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:30Z;0;false;;;;
+2026-01-01T12:01:31Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:31Z;0;false;;;;
+2026-01-01T12:01:31Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:31Z;0;false;;;;
+2026-01-01T12:01:32Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:32Z;0;false;;;;
+2026-01-01T12:01:32Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:32Z;0;false;;;;
+2026-01-01T12:01:33Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:33Z;0;false;;;;
+2026-01-01T12:01:33Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:33Z;0;false;;;;
+2026-01-01T12:01:34Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:34Z;0;false;;;;
+2026-01-01T12:01:34Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:34Z;0;false;;;;
+2026-01-01T12:01:35Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:35Z;0;false;;;;
+2026-01-01T12:01:35Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:35Z;0;false;;;;
+2026-01-01T12:01:36Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:36Z;0;false;;;;
+2026-01-01T12:01:36Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:36Z;0;false;;;;
+2026-01-01T12:01:37Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:37Z;0;false;;;;
+2026-01-01T12:01:37Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:37Z;0;false;;;;
+2026-01-01T12:01:38Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:38Z;0;false;;;;
+2026-01-01T12:01:38Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:38Z;0;false;;;;
+2026-01-01T12:01:39Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:39Z;0;false;;;;
+2026-01-01T12:01:39Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:39Z;0;false;;;;
+2026-01-01T12:01:40Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:40Z;0;false;;;;
+2026-01-01T12:01:40Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:40Z;0;false;;;;
+2026-01-01T12:01:41Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:41Z;0;false;;;;
+2026-01-01T12:01:41Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:41Z;0;false;;;;
+2026-01-01T12:01:42Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:42Z;0;false;;;;
+2026-01-01T12:01:42Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:42Z;0;false;;;;
+2026-01-01T12:01:43Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:43Z;0;false;;;;
+2026-01-01T12:01:43Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:43Z;0;false;;;;
+2026-01-01T12:01:44Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:44Z;0;false;;;;
+2026-01-01T12:01:44Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:44Z;0;false;;;;
+2026-01-01T12:01:45Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:45Z;0;false;;;;
+2026-01-01T12:01:45Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:45Z;0;false;;;;
+2026-01-01T12:01:46Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:46Z;0;false;;;;
+2026-01-01T12:01:46Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:46Z;0;false;;;;
+2026-01-01T12:01:47Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:47Z;0;false;;;;
+2026-01-01T12:01:47Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:47Z;0;false;;;;
+2026-01-01T12:01:48Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:48Z;0;false;;;;
+2026-01-01T12:01:48Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:48Z;0;false;;;;
+2026-01-01T12:01:49Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:49Z;0;false;;;;
+2026-01-01T12:01:49Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:49Z;0;false;;;;
+2026-01-01T12:01:50Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:50Z;0;false;;;;
+2026-01-01T12:01:50Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:50Z;0;false;;;;
+2026-01-01T12:01:51Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:51Z;0;false;;;;
+2026-01-01T12:01:51Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:51Z;0;false;;;;
+2026-01-01T12:01:52Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:52Z;0;false;;;;
+2026-01-01T12:01:52Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:52Z;0;false;;;;
+2026-01-01T12:01:53Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:53Z;0;false;;;;
+2026-01-01T12:01:53Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:53Z;0;false;;;;
+2026-01-01T12:01:54Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:54Z;0;false;;;;
+2026-01-01T12:01:54Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:54Z;0;false;;;;
+2026-01-01T12:01:55Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:55Z;0;false;;;;
+2026-01-01T12:01:55Z;Ukázkový veřejný cíl;198.51.100.10;true;8;;;2026-01-01T12:01:55Z;0;false;;;;
+2026-01-01T12:01:56Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:56Z;0;false;;;;
+2026-01-01T12:01:56Z;Ukázkový veřejný cíl;198.51.100.10;true;9;;;2026-01-01T12:01:56Z;0;false;;;;
+2026-01-01T12:01:57Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:57Z;0;false;;;;
+2026-01-01T12:01:57Z;Ukázkový veřejný cíl;198.51.100.10;true;10;;;2026-01-01T12:01:57Z;0;false;;;;
+2026-01-01T12:01:58Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:58Z;0;false;;;;
+2026-01-01T12:01:58Z;Ukázkový veřejný cíl;198.51.100.10;true;11;;;2026-01-01T12:01:58Z;0;false;;;;
+2026-01-01T12:01:59Z;Ukázková brána;192.0.2.1;true;1;;;2026-01-01T12:01:59Z;0;false;;;;
+2026-01-01T12:01:59Z;Ukázkový veřejný cíl;198.51.100.10;true;12;;;2026-01-01T12:01:59Z;0;false;;;;

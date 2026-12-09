@@ -4,7 +4,6 @@ import (
 	"bufio"
 	"bytes"
 	"context"
-	"embed"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -14,28 +13,18 @@ import (
 	"time"
 )
 
-// The operator-supplied, unmodified x64 CLI and accompanying notices are embedded.
-//
-//go:embed assets/speedtest.exe assets/speedtest.md
-var ooklaAssets embed.FS
-
-func extractOokla() (string, func(), error) {
-	dir, err := os.MkdirTemp("", "NetAnalystic-Ookla-")
+// Community distribution does not include Ookla. Only a sibling executable is used.
+func localOokla() (string, error) {
+	exe, err := os.Executable()
 	if err != nil {
-		return "", nil, err
+		return "", err
 	}
-	cleanup := func() { _ = os.RemoveAll(dir) }
-	for _, name := range []string{"speedtest.exe", "speedtest.md"} {
-		data, err := ooklaAssets.ReadFile("assets/" + name)
-		if err == nil {
-			err = os.WriteFile(filepath.Join(dir, name), data, 0600)
-		}
-		if err != nil {
-			cleanup()
-			return "", nil, err
-		}
+	p := filepath.Join(filepath.Dir(exe), "speedtest.exe")
+	st, err := os.Stat(p)
+	if err != nil || !st.Mode().IsRegular() {
+		return "", fmt.Errorf("Ookla CLI není přítomné. Stáhněte jej z oficiálního webu a vložte speedtest.exe vedle aplikace.")
 	}
-	return filepath.Join(dir, "speedtest.exe"), cleanup, nil
+	return p, nil
 }
 
 // First-run terms may precede the final machine-readable output.
@@ -112,13 +101,12 @@ func (a *App) measure(ctx context.Context, s Settings) (final Speed) {
 		return fail(fmt.Errorf("Spusťte měření po seznámení s podmínkami Ookla"))
 	}
 	if runtime.GOOS != "windows" || runtime.GOARCH != "amd64" {
-		return fail(fmt.Errorf("Zabudovaný Ookla CLI vyžaduje Windows x64"))
+		return fail(fmt.Errorf("Volitelný Ookla CLI vyžaduje Windows x64"))
 	}
-	p, cleanup, e := extractOokla()
+	p, e := localOokla()
 	if e != nil {
 		return fail(e)
 	}
-	defer cleanup()
 	a.phase("Ookla · automatický výběr serveru a měření")
 	tc, cancel := context.WithTimeout(ctx, 150*time.Second)
 	defer cancel()

@@ -1,0 +1,29 @@
+{
+  "version": "3.0.0-rc.1",
+  "demo": true,
+  "samples": 120,
+  "metrics": [
+    {
+      "target": 1,
+      "sent": 120,
+      "received": 120,
+      "icmp_nonresponse_pct": 0,
+      "min_ms": 1,
+      "avg_ms": 1,
+      "max_ms": 1,
+      "p95_ms": 1,
+      "jitter_ms": 0
+    },
+    {
+      "target": 2,
+      "sent": 120,
+      "received": 118,
+      "icmp_nonresponse_pct": 1.6666666666666667,
+      "min_ms": 8,
+      "avg_ms": 16.635593220338983,
+      "max_ms": 72,
+      "p95_ms": 71,
+      "jitter_ms": 2.5344827586206895
+    }
+  ]
+}

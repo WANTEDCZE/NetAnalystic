@@ -31,7 +31,7 @@ type saveDialog struct {
 	Reserved2, FlagsEx        uint32
 }
 
-func (d *webWindow) save(pdf bool) {
+func (d *webWindow) save(kind uintptr) {
 	if d.saving {
 		return
 	}
@@ -45,8 +45,11 @@ func (d *webWindow) save(pdf bool) {
 		return
 	}
 	ext, descr := "zip", "ZIP report"
-	if pdf {
+	if kind == 1 {
 		ext, descr = "pdf", "PDF report"
+	}
+	if kind == 2 {
+		ext, descr = "json", "Souhrn bez identifikátorů"
 	}
 	f := make([]uint16, 32768)
 	copy(f, syscall.StringToUTF16("NetAnalystic-report-"+time.Now().Format("20060102-150405")+"."+ext))
@@ -66,10 +69,14 @@ func (d *webWindow) save(pdf bool) {
 	path := syscall.UTF16ToString(f)
 	raw := d.app.snapshot()
 	var data []byte
-	if pdf {
+	if kind == 1 {
 		var s State
 		_ = json.Unmarshal(raw, &s)
 		data = pdfReport(s)
+	} else if kind == 2 {
+		var s State
+		_ = json.Unmarshal(raw, &s)
+		data = privateSummary(s)
 	} else {
 		data = report(raw)
 	}

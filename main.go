@@ -25,7 +25,7 @@ import (
 //go:embed ui.html
 var assets embed.FS
 
-const version = "2.2.1"
+const version = "3.0.0-rc.1"
 const maxSamples = 10000
 const maxChecks = 2000
 
@@ -149,6 +149,8 @@ type Settings struct {
 	Speed        bool     `json:"speed"`
 }
 type State struct {
+	Demo              bool              `json:"demo,omitempty"`
+	Events            []NetworkEvent    `json:"events,omitempty"`
 	SpeedObservations []Check           `json:"speed_observations,omitempty"`
 	SpeedSamples      []Sample          `json:"speed_samples,omitempty"`
 	SpeedTargets      []Target          `json:"speed_targets,omitempty"`
@@ -192,6 +194,7 @@ func (a *App) liveSnapshot() []byte {
 	defer a.mu.Unlock()
 	s := a.s
 	s.SpeedObservations = speedObservations(s)
+	s.Events = networkEvents(s)
 	s.SpeedSamples = nil
 	s.DNSTraces = append([]DNSTrace(nil), s.DNSTraces...)
 	for i := range s.DNSTraces {
@@ -717,7 +720,8 @@ func (a *App) start(set Settings, onlySpeed bool) bool {
 	if !onlySpeed {
 		a.s = State{Version: version, Settings: set, Started: time.Now(), Routes: map[string]string{}, Phase: "Spouštění"}
 	} else {
-		if a.s.Started.IsZero() {
+		if a.s.Started.IsZero() || a.s.Demo {
+			a.s = State{Version: version, Routes: map[string]string{}}
 			a.s.Settings = set
 			a.s.Started = time.Now()
 		}
@@ -783,6 +787,9 @@ func report(b []byte) []byte {
 		put("speed-latency.csv", csvReport(State{Targets: s.SpeedTargets, Samples: s.SpeedSamples}))
 	}
 	var lines strings.Builder
+	if s.Demo {
+		lines.WriteString("DEMO: syntetická data, nikoli skutečné měření.\n")
+	}
 	fmt.Fprintf(&lines, "NetAnalystic %s\nStart: %s\nEnd: %s\nPhase: %s\nEndpoint samples retained: %d / %d; up to %d checks; last %d complete trace rounds per target.\n\n", version, s.Started, s.Ended, s.Phase, len(s.Samples), s.SampleCount, maxChecks, historyLimit)
 	for _, f := range s.Findings {
 		fmt.Fprintf(&lines, "[%s] %s: %s\n", f.Status, f.Label, f.Detail)
@@ -855,6 +862,79 @@ func main() {
 		case path == "" && r.Method == "GET":
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			w.Write(ui)
+		case path == "demo" && r.Method == "POST":
+			a.mu.Lock()
+			if a.s.Running {
+				a.mu.Unlock()
+				http.Error(w, "Probíhá měření", 409)
+				return
+			}
+			a.s = demoState()
+			a.mu.Unlock()
+			w.WriteHeader(204)
+		case path == "archives" && r.Method == "GET":
+			dir, e := archiveDir()
+			if e != nil {
+				http.Error(w, e.Error(), 500)
+				return
+			}
+			archiveMu.Lock()
+			rows, e := listArchives(dir)
+			archiveMu.Unlock()
+			if e != nil {
+				http.Error(w, e.Error(), 500)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(rows)
+		case (path == "archive-save" || path == "archive-open" || path == "archive-delete") && r.Method == "POST":
+			dir, e := archiveDir()
+			if e != nil {
+				http.Error(w, e.Error(), 500)
+				return
+			}
+			var req struct {
+				ID string `json:"id"`
+			}
+			if e = json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&req); e != nil {
+				http.Error(w, "Neplatný požadavek", 400)
+				return
+			}
+			a.mu.Lock()
+			if a.s.Running {
+				a.mu.Unlock()
+				http.Error(w, "Nejprve zastavte měření", 409)
+				return
+			}
+			if path == "archive-save" {
+				e = saveArchive(dir, a.s)
+			} else if path == "archive-delete" {
+				e = removeArchive(dir, req.ID)
+			} else {
+				archiveMu.Lock()
+				var old State
+				old, e = readArchive(dir, req.ID)
+				archiveMu.Unlock()
+				if e == nil {
+					a.s = old
+				}
+			}
+			a.mu.Unlock()
+			if e != nil {
+				http.Error(w, e.Error(), 400)
+				return
+			}
+			w.WriteHeader(204)
+		case path == "private-summary" && r.Method == "GET":
+			var s State
+			json.Unmarshal(a.snapshot(), &s)
+			if s.Started.IsZero() {
+				http.Error(w, "Nejprve spusťte test", 400)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			w.Header().Set("Content-Disposition", `attachment; filename="NetAnalystic-summary.json"`)
+			w.Write(privateSummary(s))
 		case path == "state" && r.Method == "GET":
 			w.Header().Set("Content-Type", "application/json")
 			w.Write(a.liveSnapshot())
@@ -899,6 +979,12 @@ func main() {
 			if err := validateCustom(s); err != nil {
 				http.Error(w, err.Error(), 400)
 				return
+			}
+			if s.Speed || path == "speed" {
+				if _, e := localOokla(); e != nil {
+					http.Error(w, e.Error(), 400)
+					return
+				}
 			}
 			if s.Provider == "ookla-cli" && (s.Speed || path == "speed") && !s.OoklaConsent {
 				http.Error(w, "Spusťte měření po seznámení s podmínkami Ookla", 400)
